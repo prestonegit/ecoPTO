@@ -1,0 +1,52 @@
+---
+// A one-line welcome for readers arriving from the NJ.com article.
+// Shown only on the page they land on, read from document.referrer in the browser (nothing is stored or sent).
+// To preview it, add ?ref=njcom to any URL.
+import { PETITION_FORM_URL } from '../data/petition';
+---
+<div id="referrer-welcome" class="hidden bg-[#FAF7F2] border-b border-[#E5D6C7]" role="note" data-form-url={PETITION_FORM_URL}>
+  <p class="container mx-auto px-6 py-3 text-sm sm:text-base text-text-primary text-center leading-relaxed">
+    Welcome, NJ.com readers. Here&rsquo;s where Hopewell Valley&rsquo;s screen-time effort stands, and how to help.
+    <a data-welcome-link href="/petition" class="font-bold text-primary underline whitespace-nowrap">Read the petition</a>
+  </p>
+</div>
+
+<script is:inline>
+  (function () {
+    // This script can re-run on in-site navigations, so all state lives on window and is set once.
+    if (window.__ecoptoWelcome) return;
+    var state = (window.__ecoptoWelcome = { fromArticle: false, loads: 0 });
+
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var tag = (params.get('ref') || params.get('utm_source') || '').toLowerCase();
+      state.fromArticle =
+        /nj\.?com/.test(tag) ||
+        (!!document.referrer && /(^|\.)nj\.com$/.test(new URL(document.referrer).hostname));
+    } catch (e) {}
+
+    function render() {
+      state.loads += 1;
+      var bar = document.getElementById('referrer-welcome');
+      if (!bar) return;
+      // Only the page they landed on; later in-site navigations don't count as arriving.
+      var show = state.fromArticle && state.loads === 1;
+      bar.classList.toggle('hidden', !show);
+      if (!show) return;
+
+      var link = bar.querySelector('[data-welcome-link]');
+      var path = window.location.pathname.replace(/\/$/, '');
+      if (path === '') {
+        link.textContent = 'See the latest';
+        link.setAttribute('href', '#latest');
+      } else if (path === '/petition') {
+        link.textContent = 'Sign the petition';
+        link.setAttribute('href', bar.dataset.formUrl);
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener noreferrer');
+      }
+    }
+
+    document.addEventListener('astro:page-load', render);
+  })();
+</script>

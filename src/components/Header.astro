@@ -4,22 +4,23 @@ import globalSettings from '../content/settings/global.json';
 <header class="bg-bg-primary backdrop-blur-md sticky top-0 z-50 border-b border-bg-secondary">
   <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
     
-    <a href="/" class="flex items-center gap-2 text-xl sm:text-2xl font-bold text-primary mr-8 z-50">
+    <a href="/" class="flex items-center gap-2 text-xl sm:text-2xl font-bold text-primary mr-8 z-50 shrink-0 whitespace-nowrap">
       <img src="/logo-icon.svg" alt="ecoPTO Logo" class="h-8 sm:h-10 w-auto inline-block">
       <div>eco<span class="text-secondary">PTO</span></div>
     </a>
     
-    <div class="hidden md:flex flex-grow justify-center gap-8 items-center z-50">
+    <div class="hidden lg:flex flex-grow justify-center gap-6 xl:gap-8 items-center z-50">
       <a href="/about" class="text-sm font-bold text-text-primary hover:text-primary transition-colors">Leadership</a>
       <a href="/events" class="text-sm font-bold text-text-primary hover:text-primary transition-colors">Events</a>
       <a href="/impact" class="text-sm font-bold text-text-primary hover:text-primary transition-colors">Impact</a>
       <a href="/research" class="text-sm font-bold text-text-primary hover:text-primary transition-colors">Literature</a>
-      <a href="/petition" class="text-sm font-bold text-primary hover:text-[#8A3E22] transition-colors">Petition</a>
       <a href="/donate" class="text-sm font-bold bg-green-700 text-white hover:bg-green-800 px-5 py-2 rounded-full transition-colors">Donate</a>
     </div>
     
     <!-- Mobile Hamburger and single Join Us button -->
-    <div class="flex md:hidden items-center gap-3 z-50 ml-auto">
+    <div class="flex lg:hidden items-center gap-3 z-50 ml-auto">
+      <!-- Tablets: keep Donate in the bar; the other pages live in the menu -->
+      <a href="/donate" class="hidden md:inline-flex text-sm font-bold bg-green-700 text-white hover:bg-green-800 px-5 py-1.5 rounded-full transition-colors">Donate</a>
       <button class="get-involved-trigger bg-primary text-white hover:bg-secondary hover:text-primary px-5 py-1.5 flex items-center justify-center rounded-full text-sm font-bold transition-colors" data-target-tab="form-join">
         Join Us
       </button>
@@ -31,10 +32,7 @@ import globalSettings from '../content/settings/global.json';
     </div>
 
     <!-- Desktop Buttons -->
-    <div class="hidden md:flex items-center gap-6 ml-auto z-50 border-l border-gray-200 pl-6">
-      <button class="get-involved-trigger text-sm font-bold text-text-primary hover:text-primary transition-colors flex items-center" data-target-tab="form-staff">
-        Staff Support
-      </button>
+    <div class="hidden lg:flex items-center ml-auto z-50 border-l border-gray-200 pl-6">
       <button class="get-involved-trigger text-sm font-bold bg-primary text-white hover:bg-secondary hover:text-primary px-6 py-2 rounded-full transition-colors shadow-sm" data-target-tab="form-join">
         Join Us
       </button>
@@ -42,14 +40,13 @@ import globalSettings from '../content/settings/global.json';
   </nav>
 
   <!-- Mobile Menu Dropdown -->
-  <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-bg-primary border-b border-bg-secondary shadow-lg z-40">
+  <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full bg-bg-primary border-b border-bg-secondary shadow-lg z-40">
     <div class="flex flex-col px-6 py-4 space-y-4">
       <a href="/about" class="text-base font-bold text-text-primary hover:text-primary transition-colors">Leadership</a>
       <a href="/events" class="text-base font-bold text-text-primary hover:text-primary transition-colors">Events</a>
       <a href="/impact" class="text-base font-bold text-text-primary hover:text-primary transition-colors">Impact</a>
       <a href="/research" class="text-base font-bold text-text-primary hover:text-primary transition-colors">Literature</a>
       <a href="/petition" class="text-base font-bold text-primary hover:text-[#8A3E22] transition-colors">Petition</a>
-      <button class="get-involved-trigger text-base font-bold text-left text-text-primary hover:text-primary transition-colors" data-target-tab="form-staff">Staff Support</button>
       <a href="/donate" class="text-base font-bold text-center bg-green-700 text-white hover:bg-green-800 py-2 mt-2 rounded-full transition-colors">Donate</a>
     </div>
   </div>

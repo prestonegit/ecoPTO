@@ -1,0 +1,146 @@
+---
+// Where the screen-time effort stands, as a line that draws itself forward.
+// Update the stops as the district moves (e.g. add the January board date once it's set).
+import { PETITION_FORM_URL } from '../data/petition';
+
+const MERCERME = 'https://mercerme.com/hvrsd-plans-screen-time-limits-as-parents-push-for-more-intentional-technology-use/';
+
+const stops = [
+  {
+    date: 'Aug 27',
+    title: 'A call for focus',
+    text: 'Dr. Treece tells families the district will limit tech use in the primary grades.',
+    state: 'past',
+  },
+  {
+    date: 'Nov 16',
+    title: 'A packed board room',
+    text: 'Parents and students speak up, and the board adopts a goal to set maximum screen time.',
+    source: MERCERME,
+    state: 'now',
+  },
+  {
+    date: 'January',
+    title: 'Limits expected',
+    text: 'The district aims to have limits in place. We’ll be there to see it through.',
+    state: 'next',
+  },
+];
+---
+<section id="latest" class="news-road bg-[#FAF7F2] border-b border-[#E5D6C7] py-12 md:py-16 overflow-hidden" aria-labelledby="latest-heading">
+  <div class="container mx-auto px-6">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 md:mb-12">
+      <div class="max-w-2xl">
+        <h2 id="latest-heading" class="font-serif text-3xl sm:text-4xl font-bold text-text-primary leading-tight">
+          Our district is planning limits on classroom screen time.
+        </h2>
+        <p class="mt-3 text-lg text-text-secondary leading-relaxed">
+          Parents spoke up, and the board is listening. Help make sure it happens.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href={PETITION_FORM_URL} target="_blank" rel="noopener noreferrer" class="btn-standard btn-primary-color !px-6 !py-2.5 font-bold hover:no-underline">
+          Sign the petition
+        </a>
+        <a href="/petition" class="btn-standard bg-white text-primary border !border-[#E5D6C7] !px-6 !py-2.5 font-bold hover:no-underline">
+          Read our reasons
+        </a>
+      </div>
+    </div>
+
+    <ol class="road relative flex flex-col gap-8 md:grid md:grid-cols-3 md:gap-6">
+      <!-- The road: walked (solid) up to now, ahead (dashed) to January -->
+      <li class="road-track" aria-hidden="true">
+        <span class="road-ahead"></span>
+        <span class="road-walked"></span>
+      </li>
+
+      {stops.map((stop) => (
+        <li class:list={['road-stop relative pl-10 md:pl-0 md:pt-9', `is-${stop.state}`]}>
+          <span class="road-dot" aria-hidden="true"></span>
+          {stop.state !== 'next' && <span class:list={['road-seg', stop.state === 'past' ? 'is-walked' : 'is-ahead']} aria-hidden="true"></span>}
+          <p class="text-sm text-text-secondary">{stop.date}</p>
+          <h3 class="text-lg font-bold text-text-primary">{stop.title}</h3>
+          <p class="mt-1 text-sm text-text-secondary leading-relaxed max-w-xs">
+            {stop.text}
+            {stop.source && (
+              <> <a href={stop.source} target="_blank" rel="noopener noreferrer" class="text-primary underline">Source</a></>
+            )}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  /* Geometry: dots sit on the road. Phone = vertical road on the left; md+ = horizontal across the top. */
+  .road { --dot: 16px; --road: 3px; }
+  .road-track { display: none; position: absolute; list-style: none; pointer-events: none; }
+  /* Phone: each stop draws the road down to the next one (stops vary in height) */
+  .road-seg {
+    position: absolute; left: calc(var(--dot) / 2 - var(--road) / 2); width: var(--road);
+    top: calc(var(--dot) + 4px); bottom: calc(-2rem + 4px); border-radius: 99px; transform-origin: top;
+  }
+  .road-seg.is-walked { background: var(--primary); }
+  .road-seg.is-ahead { background: repeating-linear-gradient(to bottom, #D9C3AE 0 6px, transparent 6px 12px); }
+  .road-ahead, .road-walked { position: absolute; inset: 0; border-radius: 99px; }
+  .road-walked { background: var(--primary); transform-origin: left; }
+
+  .road-dot {
+    position: absolute; left: 0; top: 3px; width: var(--dot); height: var(--dot); border-radius: 50%;
+    background: #FAF7F2; border: 3px solid var(--primary); box-sizing: border-box;
+  }
+  .is-past .road-dot, .is-now .road-dot { background: var(--primary); }
+  .is-now .road-dot { box-shadow: 0 0 0 5px rgba(176, 91, 59, 0.18); }
+  .is-next .road-dot { border-style: dashed; }
+
+  @media (min-width: 768px) {
+    .road-seg { display: none; }
+    .road-track {
+      display: block;
+      left: calc(100% / 6); right: calc(100% / 6); top: calc(var(--dot) / 2 - var(--road) / 2);
+      height: var(--road);
+    }
+    .road-ahead { background: repeating-linear-gradient(to right, #D9C3AE 0 8px, transparent 8px 16px); }
+    /* Walked portion: first stop to the middle stop */
+    .road-walked { right: 50%; }
+    .road-stop { text-align: center; }
+    .road-stop p, .road-stop h3 { margin-left: auto; margin-right: auto; }
+    .road-dot { left: calc(50% - var(--dot) / 2); top: 0; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  let ctx: gsap.Context | undefined;
+
+  function initRoad() {
+    ctx?.revert();
+    const root = document.querySelector<HTMLElement>('.news-road');
+    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      mm.add({ wide: '(min-width: 768px)', narrow: '(max-width: 767px)' }, (c) => {
+        const wide = c.conditions?.wide;
+        const walked = root.querySelector(wide ? '.road-walked' : '.road-seg.is-walked');
+        const ahead = root.querySelectorAll(wide ? '.road-ahead' : '.road-seg.is-ahead');
+        const stops = root.querySelectorAll('.road-stop');
+        gsap.timeline({ scrollTrigger: { trigger: root.querySelector('.road'), start: 'top 85%', once: true } })
+          .from(ahead, { opacity: 0, duration: 0.4 })
+          .from(stops[0], { opacity: 0, y: 10, duration: 0.45, ease: 'power2.out' }, 0)
+          .from(walked, { [wide ? 'scaleX' : 'scaleY']: 0, duration: 0.9, ease: 'power2.inOut' }, 0.2)
+          .from(stops[1], { opacity: 0, y: 10, duration: 0.45, ease: 'power2.out' }, 0.85)
+          .from(stops[2], { opacity: 0, y: 10, duration: 0.45, ease: 'power2.out' }, 1.15);
+      });
+    }, root);
+  }
+
+  document.addEventListener('astro:page-load', initRoad);
+  document.addEventListener('astro:before-swap', () => { ctx?.revert(); ctx = undefined; });
+</script>
