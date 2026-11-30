@@ -2,3 +2,6 @@
 // so visitors land on the form instead of the intro page on Google Sites.
 export const PETITION_FORM_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSesXReJQFHeyrAkUoZwhCmavNcOXENg-jN5mx21ZaFbsf_O2A/viewform';
+
+// Total shown on the petition's Google Sites page. Update by hand when you check it.
+export const PETITION_SIGNATURES = { count: 210, asOf: 'Nov 30' };
