@@ -1,7 +1,7 @@
 ---
 // Where the screen-time effort stands, as a line that draws itself forward.
 // Update the stops as the district moves (e.g. add the January board date once it's set).
-import { PETITION_FORM_URL } from '../data/petition';
+import { PETITION_FORM_URL, PETITION_SIGNATURES } from '../data/petition';
 
 const MERCERME = 'https://mercerme.com/hvrsd-plans-screen-time-limits-as-parents-push-for-more-intentional-technology-use/';
 
@@ -18,6 +18,14 @@ const stops = [
     text: 'Parents and students speak up, and the board adopts a goal to set maximum screen time.',
     source: MERCERME,
     state: 'now',
+  },
+  {
+    date: 'Dec 14',
+    title: 'Next board meeting',
+    text: '6:30 PM at 425 S. Main St., Pennington. Come show your support.',
+    source: 'https://www.hvrsd.org/events?id=50991647',
+    sourceLabel: 'Details',
+    state: 'next',
   },
   {
     date: 'January',
@@ -45,26 +53,27 @@ const stops = [
         <a href="/petition" class="btn-standard bg-white text-primary border !border-[#E5D6C7] !px-6 !py-2.5 font-bold hover:no-underline">
           Read our reasons
         </a>
+        <p class="basis-full text-sm text-text-secondary">{PETITION_SIGNATURES.count} parents have signed (as of {PETITION_SIGNATURES.asOf}).</p>
       </div>
     </div>
 
-    <ol class="road relative flex flex-col gap-8 md:grid md:grid-cols-3 md:gap-6">
-      <!-- The road: walked (solid) up to now, ahead (dashed) to January -->
+    <ol class="road relative flex flex-col gap-8 md:grid md:grid-cols-4 md:gap-6">
+      <!-- The road: walked (solid) up to now, ahead (dashed) after -->
       <li class="road-track" aria-hidden="true">
         <span class="road-ahead"></span>
         <span class="road-walked"></span>
       </li>
 
-      {stops.map((stop) => (
+      {stops.map((stop, i) => (
         <li class:list={['road-stop relative pl-10 md:pl-0 md:pt-9', `is-${stop.state}`]}>
           <span class="road-dot" aria-hidden="true"></span>
-          {stop.state !== 'next' && <span class:list={['road-seg', stop.state === 'past' ? 'is-walked' : 'is-ahead']} aria-hidden="true"></span>}
+          {i < stops.length - 1 && <span class:list={['road-seg', stop.state === 'past' ? 'is-walked' : 'is-ahead']} aria-hidden="true"></span>}
           <p class="text-sm text-text-secondary">{stop.date}</p>
           <h3 class="text-lg font-bold text-text-primary">{stop.title}</h3>
           <p class="mt-1 text-sm text-text-secondary leading-relaxed max-w-xs">
             {stop.text}
             {stop.source && (
-              <> <a href={stop.source} target="_blank" rel="noopener noreferrer" class="text-primary underline">Source</a></>
+              <> <a href={stop.source} target="_blank" rel="noopener noreferrer" class="text-primary underline">{stop.sourceLabel ?? 'Source'}</a></>
             )}
           </p>
         </li>
@@ -99,12 +108,12 @@ const stops = [
     .road-seg { display: none; }
     .road-track {
       display: block;
-      left: calc(100% / 6); right: calc(100% / 6); top: calc(var(--dot) / 2 - var(--road) / 2);
+      left: calc(100% / 8); right: calc(100% / 8); top: calc(var(--dot) / 2 - var(--road) / 2);
       height: var(--road);
     }
     .road-ahead { background: repeating-linear-gradient(to right, #D9C3AE 0 8px, transparent 8px 16px); }
-    /* Walked portion: first stop to the middle stop */
-    .road-walked { right: 50%; }
+    /* Walked portion: first stop to the second (of four) */
+    .road-walked { right: calc(200% / 3); }
     .road-stop { text-align: center; }
     .road-stop p, .road-stop h3 { margin-left: auto; margin-right: auto; }
     .road-dot { left: calc(50% - var(--dot) / 2); top: 0; }
@@ -136,7 +145,7 @@ const stops = [
           .from(stops[0], { opacity: 0, y: 10, duration: 0.45, ease: 'power2.out' }, 0)
           .from(walked, { [wide ? 'scaleX' : 'scaleY']: 0, duration: 0.9, ease: 'power2.inOut' }, 0.2)
           .from(stops[1], { opacity: 0, y: 10, duration: 0.45, ease: 'power2.out' }, 0.85)
-          .from(stops[2], { opacity: 0, y: 10, duration: 0.45, ease: 'power2.out' }, 1.15);
+          .from([stops[2], stops[3]], { opacity: 0, y: 10, duration: 0.45, ease: 'power2.out', stagger: 0.15 }, 1.15);
       });
     }, root);
   }

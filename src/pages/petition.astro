@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { PETITION_SIGNATURES } from '../data/petition';
 ---
 
 <Layout
@@ -46,6 +47,7 @@ import Layout from '../layouts/Layout.astro';
           <span>See How Screens Impact Our Kids &darr;</span>
         </a>
       </div>
+      <p class="mt-3 text-sm text-text-secondary">{PETITION_SIGNATURES.count} parents have signed (as of {PETITION_SIGNATURES.asOf}).</p>
 
     </div>
   </section>
