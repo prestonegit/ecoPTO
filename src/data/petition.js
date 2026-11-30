@@ -5,3 +5,7 @@ export const PETITION_FORM_URL =
 
 // Total shown on the petition's Google Sites page. Update by hand when you check it.
 export const PETITION_SIGNATURES = { count: 210, asOf: 'Nov 30' };
+
+// The petition owners' Google Sites page: the full petition text, the form and the signer list.
+export const PETITION_SITE_URL =
+  'https://sites.google.com/view/intentional-tech-hvrsd/parent-petition-for-intentional-tech';
