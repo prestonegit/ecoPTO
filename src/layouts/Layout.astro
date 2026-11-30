@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 const globalSettings = await getEntry('settings', 'global');
 import GetInvolvedModal from '../components/GetInvolvedModal.astro';
 import PetitionFloatingDock from '../components/PetitionFloatingDock.astro';
+import ReferrerWelcome from '../components/ReferrerWelcome.astro';
 import '../styles/global.css';
 import '../styles/animations.css';
 
@@ -152,6 +153,7 @@ const themeClass = globalSettings.data.theme; // Force rebuild
 	</a>
 	<div data-netlify-identity-menu hidden></div>
 	<Header />
+	<ReferrerWelcome />
 	<main id="main-content" tabindex="-1" class="flex-grow">
 		<slot />
 	</main>

@@ -20,6 +20,9 @@ import globalSettings from '../content/settings/global.json';
     
     <!-- Mobile Hamburger and single Join Us button -->
     <div class="flex lg:hidden items-center gap-3 z-50 ml-auto">
+      <!-- Tablets: keep the pages people act on in the bar; the rest live in the menu -->
+      <a href="/petition" class="hidden md:inline-flex text-sm font-bold text-primary hover:text-[#8A3E22] transition-colors mr-1">Petition</a>
+      <a href="/donate" class="hidden md:inline-flex text-sm font-bold bg-green-700 text-white hover:bg-green-800 px-5 py-1.5 rounded-full transition-colors">Donate</a>
       <button class="get-involved-trigger bg-primary text-white hover:bg-secondary hover:text-primary px-5 py-1.5 flex items-center justify-center rounded-full text-sm font-bold transition-colors" data-target-tab="form-join">
         Join Us
       </button>
