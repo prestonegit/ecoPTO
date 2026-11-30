@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
+import NewsTimeline from '../components/NewsTimeline.astro';
 import Mission from '../components/Mission.astro';
 import UpcomingEvents from '../components/UpcomingEvents.astro';
 import Contact from '../components/Contact.astro';
@@ -12,6 +13,7 @@ const homeContent = await getEntry('homepage', 'home');
 ---
 <Layout title="Home">
   <Hero content={homeContent.data} />
+  <NewsTimeline />
 
   <div class="bg-bg-primary py-16 md:py-20 border-b border-secondary/10 overflow-hidden relative">
     <div class="container mx-auto px-6 text-center">

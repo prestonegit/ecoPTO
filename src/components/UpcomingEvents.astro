@@ -11,18 +11,32 @@ const initialVisibleEvents = sortedEvents
   .filter((event) => isUpcomingEventDate(event.data.eventDate))
   .slice(0, 4);
 const initialVisibleSlugs = new Set(initialVisibleEvents.map((event) => event.id));
+// "Recently": community events that already happened (monthly meetings left out). The client script
+// re-picks the newest four against today's date, since the site is only rebuilt on edits.
+const RECENT_COUNT = 4;
+const recentCandidates = [...sortedEvents]
+  .reverse()
+  .filter((event) => !/monthly meeting/i.test(event.data.title))
+  .slice(0, 12);
+const initialRecentSlugs = new Set(
+  recentCandidates.filter((event) => !isUpcomingEventDate(event.data.eventDate)).slice(0, RECENT_COUNT).map((event) => event.id),
+);
+// Drop time-relative tags like "*this Sunday*" that go stale once the event has passed.
+const cleanTitle = (t: string) => t.replace(/\s*\*[^*]*\*\s*$/, '').replace(/\*/g, '').trim();
+const shortDate = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' });
 // Our own pages (e.g. a custom event site like /dance) open in the same tab; other hosts open a new one.
 const isOffsite = (url?: string) => !!url && !url.startsWith('https://ecopto.org');
 ---
-<section id="events" data-upcoming-events-root class="py-24 bg-secondary overflow-hidden">
+<section id="events" data-upcoming-events-root class="py-20 md:py-24 bg-secondary overflow-hidden">
   <div class="container mx-auto px-6">
     <div class="max-w-3xl animate-on-scroll">
       <h2 class="text-5xl font-medium text-primary mb-6">{content.events_title}</h2>
-      <p class="text-xl text-text-secondary leading-relaxed mb-16">
+      <p class="text-xl text-text-secondary leading-relaxed">
         {content.events_subtitle}
       </p>
     </div>
-    <div class="mt-16 animate-on-scroll stagger-1">
+    <div class="mt-10 animate-on-scroll stagger-1">
+      <h3 class="events-label mb-5">Coming up</h3>
       <div data-upcoming-events-list class="grid md:grid-cols-2 gap-8 lg:gap-12">
         {sortedEvents.map(event => (
           <a
@@ -78,6 +92,40 @@ const isOffsite = (url?: string) => !!url && !url.startsWith('https://ecopto.org
           </a>
         </div>
       </div>
+      <div data-recent-events class:list={['mt-14', initialRecentSlugs.size === 0 && 'hidden']}>
+        <h3 class="events-label mb-5">Recently</h3>
+        <div class="recent-road relative">
+          <span class="recent-line hidden md:block" aria-hidden="true"></span>
+          <ul class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
+            {recentCandidates.map((event) => (
+              <li
+                data-recent-card
+                data-event-date={event.data.eventDate.toISOString()}
+                class:list={['recent-card relative', !initialRecentSlugs.has(event.id) && 'hidden']}
+              >
+                <a href={`/events/${event.id}`} class="group block h-full rounded-xl bg-bg-primary/90 shadow-sm overflow-hidden hover:no-underline">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-[#F3E6DA]">
+                    {event.data.image ? (
+                      <img src={event.data.image} alt="" loading="lazy" class="w-full h-full object-cover saturate-[0.85] transition-transform duration-500 group-hover:scale-105" />
+                    ) : (
+                      <svg class="w-full h-full" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="#B05B3B">
+                        <path d="M0 70 Q30 52 60 62 T120 54 V90 H0Z" opacity=".25" />
+                        <path d="M0 80 Q40 66 70 74 T120 70 V90 H0Z" opacity=".45" />
+                        <circle cx="92" cy="26" r="10" fill="#FFC099" />
+                      </svg>
+                    )}
+                    <span class="done-stamp" aria-hidden="true">Done &#10003;</span>
+                  </div>
+                  <div class="p-3 md:p-4">
+                    <p class="font-mono text-[11px] uppercase tracking-wider text-text-secondary">{shortDate(event.data.eventDate)}</p>
+                    <p class="mt-1 text-sm md:text-base font-bold text-text-primary leading-snug line-clamp-2 group-hover:text-primary">{cleanTitle(event.data.title)}</p>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
       <div class="mt-12 text-center">
         <a href="/events" class="btn-standard btn-primary-color">
           View all events
@@ -120,8 +168,56 @@ const isOffsite = (url?: string) => !!url && !url.startsWith('https://ecopto.org
     if (emptyState instanceof HTMLElement) {
       emptyState.classList.toggle('hidden', visibleCount > 0);
     }
+
+    // Recently: newest past events first (cards are rendered newest-first)
+    let recentCount = 0;
+    root.querySelectorAll<HTMLElement>('[data-recent-card]').forEach((card) => {
+      const eventDate = card.dataset.eventDate;
+      const show = Boolean(eventDate) && !isUpcomingEventDate(eventDate!) && recentCount < 4;
+      card.classList.toggle('hidden', !show);
+      if (show) recentCount += 1;
+    });
+    root.querySelector('[data-recent-events]')?.classList.toggle('hidden', recentCount === 0);
   }
 
   syncUpcomingEvents();
   document.addEventListener('astro:page-load', syncUpcomingEvents);
+
+  // "Done" stamps land on each past event as the row scrolls in.
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  let stampCtx: gsap.Context | undefined;
+
+  function initStamps() {
+    stampCtx?.revert();
+    const row = document.querySelector<HTMLElement>('[data-recent-events]');
+    if (!row || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    stampCtx = gsap.context(() => {
+      const stamps = row.querySelectorAll('.recent-card:not(.hidden) .done-stamp');
+      gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 80%', once: true } })
+        .from(row.querySelector('.recent-line'), { scaleX: 0, duration: 0.8, ease: 'power2.inOut' })
+        .from(stamps, { scale: 1.8, opacity: 0, rotate: -24, duration: 0.35, ease: 'back.out(2.5)', stagger: 0.18 }, 0.3);
+    }, row);
+  }
+
+  document.addEventListener('astro:page-load', initStamps);
+  document.addEventListener('astro:before-swap', () => { stampCtx?.revert(); stampCtx = undefined; });
 </script>
+
+<style>
+  .events-label {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8C3B1A;
+  }
+  .events-label::after { content: ''; flex: 1; height: 2px; background: rgba(140, 59, 26, 0.18); border-radius: 99px; }
+  .recent-line {
+    position: absolute; left: 0; right: 0; top: calc(37.5% - 1px); height: 3px; transform-origin: left;
+    background: repeating-linear-gradient(to right, rgba(140, 59, 26, 0.35) 0 8px, transparent 8px 16px);
+  }
+  .done-stamp {
+    position: absolute; top: 0.5rem; right: 0.5rem; padding: 0.15rem 0.55rem; border-radius: 6px;
+    border: 2px solid #2F6B3A; color: #2F6B3A; background: rgba(255, 255, 255, 0.92);
+    font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; transform: rotate(-6deg);
+  }
+</style>
