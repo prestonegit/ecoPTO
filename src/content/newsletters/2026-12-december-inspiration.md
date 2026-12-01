@@ -49,6 +49,6 @@ includeNews: false
 lastTestSentAt: 2026-12-01T18:15:42.864Z
 lastTestHash: sha256-bdc701922f23992e02761d1b7fa6efc625724577787ff93cb5972d2ba38ede97
 testEmail: prestonbroderick@gmail.com
-status: send-now-confirmed
+status: draft
 confirmSend: false
 ---
