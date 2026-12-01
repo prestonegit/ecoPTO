@@ -14,7 +14,7 @@ intro: >-
   Last month, so many of you showed up at the November Board of Education meeting to advocate for intentional technology use in our schools. Students, parents, and community members spoke clearly about the urgency to invest in an innovative path forward for public education in Hopewell Valley.
 
 
-  As we’ve shared before, intentional tech is just one piece of the puzzle when it comes to **Youth &amp; Earth Wellbeing (YEW)**. What became unmistakable at that meeting is the opportunity before us to build something truly unique in the place we call home: an approach to learning that **empowers our teachers** as the experts in the room, **reinvigorates project-based creativity** back into the classroom, and **embraces the natural world** right outside our school doors as an accessible, equitable space for every student and educator to thrive.
+  As we’ve shared before, intentional tech is just one piece of the puzzle when it comes to **Youth &amp; Earth Wellbeing (YEW)**. What became unmistakable at that meeting is the opportunity before us to build something truly unique in the place we call home: an approach to learning that **empowers our teachers** as the experts in the room, **re-prioritizes experiential learning** back into the classroom, and **embraces the natural world** right outside our school doors as an accessible, equitable space for every student and educator to thrive.
 
 
   **Shifting Culture Takes All of Us**
@@ -49,6 +49,6 @@ includeNews: false
 lastTestSentAt: 2026-12-01T18:12:47.413Z
 lastTestHash: sha256-facb82572e2f75456f9216c27da0b16e43482d9dcb3763207876e93e8a176abb
 testEmail: prestonbroderick@gmail.com
-status: draft
+status: send-test
 confirmSend: false
 ---
