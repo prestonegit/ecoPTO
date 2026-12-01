@@ -20,7 +20,7 @@ intro: >-
   **Shifting Culture Takes All of Us**
 
 
-  Culture doesn't change overnight, and it can't rest on the shoulders of just a few people. There are many ways to partner with the District to bring this vision to life, and we need your energy to help shape what comes next. Join our next in-person meeting to see how your voice and passions fit in:
+  Culture doesn't change overnight, and it can't rest on the shoulders of just a few community organizers. We need your energy to help shape what comes next. Join our next in-person meeting to see how your voice and passions fit in:
 
 
   - **When:** Wednesday, December 9, 2026 | 6pm – 8pm
@@ -30,27 +30,25 @@ intro: >-
   - **Focus:** Building Our Collective Voice and Turning Passions into Action
 
 
-  As Henry David Thoreau wrote, *"If you have built castles in the air, your work need not be lost; that is where they should be. Now put the foundations under them."*
+  **Can’t make it in person? Join our first-ever virtual "ecoPTO After Hours."**\
+
+  Cozy up with a mug of tea after the dinner rush and drop into our new mid-month virtual check-in on **Tuesday, December 22, from 8pm – 9pm**. Held roughly two weeks after our regular meeting, this casual remote gathering is an easy way to stay in the loop, float fresh ideas, get a pulse on active projects, or simply listen in. Stay for ten minutes or the whole hour. Slippers welcome, no prep required. [**Join the Google Meet here**](https://meet.google.com/hma-fqsn-pxh)<strong>.</strong>
 
 
-  We are dreaming together and laying real, lasting foundations under a bolder vision for our District. Hop aboard and build with us.\
+
+
+  As Henry David Thoreau wrote, *"If you have built castles in the air, your work need not be lost; that is where they should be. Now put the foundations under them."* We are dreaming together and laying real, lasting foundations under a bolder vision for our District. Hop aboard and build with us.\
 
   \
 
-  Choo-choo for change,\
+  Choo-choo for YEW,\
 
   Kristin, ecoPTO Operations
-
-
-  **P.S. Can’t make it in person? Join our first-ever virtual "ecoPTO After Hours."**
-
-
-  Cozy up with a mug of tea after the dinner rush and drop into our new mid-month virtual check-in on **Tuesday, December 22, from 8pm – 9pm**. Held roughly two weeks after our regular meeting, this casual remote gathering is an easy way to stay in the loop, float fresh ideas, get a pulse on active projects, or simply listen in. Stay for ten minutes or the whole hour. Slippers welcome, no prep required. [**Join the Google Meet here**](https://meet.google.com/hma-fqsn-pxh)<strong>.</strong>
 includeEvents: true
 includeNews: false
 lastTestSentAt: 2026-12-01T18:07:17.401Z
 lastTestHash: sha256-94b5fb129b93c3fe5fcbba9fda6d7c3d304496b123b28caa2a55ad5881f310d9
 testEmail: prestonbroderick@gmail.com
-status: draft
+status: send-test
 confirmSend: false
 ---
