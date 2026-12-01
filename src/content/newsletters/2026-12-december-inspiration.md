@@ -7,8 +7,8 @@ intro: >-
   reflect. Yet underground, real work is happening: roots are deepening,
   mycelium networks are connecting, and foundations are being built for
   everything that will grow in the spring. Building a grassroots movement works
-  the exact same way. Here in Hopewell Valley, on the first day of December, we
-  hope you are feeling that momentum beneath the surface alongside us.
+  the exact same way. Here in Hopewell Valley, we hope you are inspired to keep
+  momentum beneath the surface alongside us.
 
 
   Last month, so many of you showed up at the November Board of Education meeting to advocate for intentional technology use in our schools. Students, parents, and community members spoke clearly about the urgency to invest in an innovative path forward for public education in Hopewell Valley.
@@ -48,9 +48,9 @@ intro: >-
   Cozy up with a mug of tea after the dinner rush and drop into our new mid-month virtual check-in on **Tuesday, December 22, from 8pm – 9pm**. Held roughly two weeks after our regular meeting, this casual remote gathering is an easy way to stay in the loop, float fresh ideas, get a pulse on active projects, or simply listen in. Stay for ten minutes or the whole hour. Slippers welcome, no prep required. [**Join the Google Meet here**](https://meet.google.com/hma-fqsn-pxh)<strong>.</strong>
 includeEvents: true
 includeNews: false
-testEmail: prestonbroderick@gmail.com
-status: draft
-confirmSend: false
 lastTestSentAt: 2026-12-01T18:01:46.671Z
 lastTestHash: sha256-e8db62b3926f99fccb7b4e7d50b3c130da2c5a729afb57b362f898fe805b2088
+testEmail: prestonbroderick@gmail.com
+status: send-test
+confirmSend: false
 ---
