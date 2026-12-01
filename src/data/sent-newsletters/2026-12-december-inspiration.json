@@ -1,0 +1,41 @@
+{
+  "slug": "2026-12-december-inspiration",
+  "data": {
+    "subject": "December Inspiration",
+    "preheader": "12/1/26",
+    "sendDate": "2026-12-01T17:21:00.000Z",
+    "intro": "Winter is often described as a season of stillness, a time to rest and reflect. Yet underground, real work is happening: roots are deepening, mycelium networks are connecting, and foundations are being built for everything that will grow in the spring. Building a grassroots movement works the exact same way. Here in Hopewell Valley, we hope you are inspired to keep momentum beneath the surface alongside us.\n\nLast month, so many of you showed up at the November Board of Education meeting to advocate for intentional technology use in our schools. Students, parents, and community members spoke clearly about the urgency to invest in an innovative path forward for public education in Hopewell Valley.\n\nAs we’ve shared before, intentional tech is just one piece of the puzzle when it comes to **Youth &amp; Earth Wellbeing (YEW)**. What became unmistakable at that meeting is the opportunity before us to build something truly unique in the place we call home: an approach to learning that **empowers our teachers** as the experts in the room, **re-prioritizes experiential learning** back into the classroom, and **embraces the natural world** right outside our school doors as an accessible, equitable space for every student and educator to thrive.\n\n**Shifting Culture Takes All of Us**\n\nCulture doesn't change overnight, and it can't rest on the shoulders of just a few community organizers. We need your energy to help shape what comes next. Join our next in-person meeting to see how your voice and passions fit in:\n\n- **When:** Wednesday, December 9, 2026 | 6pm – 8pm\n- **Where:** Bear Tavern Elementary\n- **Focus:** Building Our Collective Voice and Turning Passions into Action\n\n**Can’t make it in person? Join our first-ever virtual \"ecoPTO After Hours.\"**\\\nCozy up with a mug of tea after the dinner rush and drop into our new mid-month virtual check-in on **Tuesday, December 22, from 8pm – 9pm**. Held roughly two weeks after our regular meeting, this casual remote gathering is an easy way to stay in the loop, float fresh ideas, get a pulse on active projects, or simply listen in. Stay for ten minutes or the whole hour. Slippers welcome, no prep required. [**Join the Google Meet here**](https://meet.google.com/hma-fqsn-pxh)<strong>.</strong>\n\n\n\nAs Henry David Thoreau wrote, *\"If you have built castles in the air, your work need not be lost; that is where they should be. Now put the foundations under them.\"* We are dreaming together and laying real, lasting foundations under a bolder vision for our District. Hop aboard and build with us.\\\n\\\nChoo-choo for YEW,\\\nKristin, ecoPTO Operations",
+    "includeEvents": true,
+    "includeNews": false,
+    "lastTestSentAt": "2026-12-01T18:15:42.864Z",
+    "lastTestHash": "sha256-bdc701922f23992e02761d1b7fa6efc625724577787ff93cb5972d2ba38ede97",
+    "testEmail": "prestonbroderick@gmail.com",
+    "status": "send-now-confirmed",
+    "confirmSend": false
+  },
+  "broadcastId": "2dcdb6c1-04cd-4a70-ab7b-4be27c56186d",
+  "sentAt": "2026-12-01T18:17:45.000Z",
+  "events": [
+    {
+      "slug": "2026-11-09-family-hike-for-december-save-the-date",
+      "title": "Family Hike #9 at Herrontown Woods",
+      "eventDate": "2026-12-06T14:00:00.000Z",
+      "dateOverride": null,
+      "location": "Herrontown Woods",
+      "cardDescription": "Join us 12/6 for the ninth hike in our monthly Family Hikes series! (Gather at 9 am for 11 am hike start)",
+      "image": "/assets/images/fam-hike-9.jpg",
+      "externalUrl": null
+    },
+    {
+      "slug": "2026-11-18-ecopto-monthly-meeting",
+      "title": "ecoPTO Monthly Meeting",
+      "eventDate": "2026-12-09T23:00:00.000Z",
+      "dateOverride": null,
+      "location": "Bear Tavern (media center)",
+      "cardDescription": "Mark your calendar for our monthly general meeting on Wednesday December 9 at 6pm at Bear Tavern (media center).",
+      "image": "/assets/images/bt.jpg",
+      "externalUrl": null
+    }
+  ],
+  "news": []
+}
