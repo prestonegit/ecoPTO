@@ -48,9 +48,9 @@ intro: >-
   Cozy up with a mug of tea after the dinner rush and drop into our new mid-month virtual check-in on **Tuesday, December 22, from 8pm – 9pm**. Held roughly two weeks after our regular meeting, this casual remote gathering is an easy way to stay in the loop, float fresh ideas, get a pulse on active projects, or simply listen in. Stay for ten minutes or the whole hour. Slippers welcome, no prep required. [**Join the Google Meet here**](https://meet.google.com/hma-fqsn-pxh)<strong>.</strong>
 includeEvents: true
 includeNews: false
-lastTestSentAt: 2026-12-01T18:05:48.285Z
-lastTestHash: sha256-a16842fd1121644bd9826c84faf1b1462a311914fa818c98f963a1effff812c6
+lastTestSentAt: 2026-12-01T18:07:17.401Z
+lastTestHash: sha256-94b5fb129b93c3fe5fcbba9fda6d7c3d304496b123b28caa2a55ad5881f310d9
 testEmail: prestonbroderick@gmail.com
-status: send-test
+status: draft
 confirmSend: false
 ---
