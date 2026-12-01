@@ -46,9 +46,9 @@ intro: >-
   Kristin, ecoPTO Operations
 includeEvents: true
 includeNews: false
-lastTestSentAt: 2026-12-01T18:07:17.401Z
-lastTestHash: sha256-94b5fb129b93c3fe5fcbba9fda6d7c3d304496b123b28caa2a55ad5881f310d9
+lastTestSentAt: 2026-12-01T18:12:47.413Z
+lastTestHash: sha256-facb82572e2f75456f9216c27da0b16e43482d9dcb3763207876e93e8a176abb
 testEmail: prestonbroderick@gmail.com
-status: send-test
+status: draft
 confirmSend: false
 ---
