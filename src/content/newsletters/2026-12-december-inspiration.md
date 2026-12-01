@@ -49,5 +49,8 @@ intro: >-
 includeEvents: true
 includeNews: false
 testEmail: prestonbroderick@gmail.com
-status: send-test
+status: draft
+confirmSend: false
+lastTestSentAt: 2026-12-01T18:01:46.671Z
+lastTestHash: sha256-e8db62b3926f99fccb7b4e7d50b3c130da2c5a729afb57b362f898fe805b2088
 ---
