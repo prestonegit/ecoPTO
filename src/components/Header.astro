@@ -10,7 +10,20 @@ import globalSettings from '../content/settings/global.json';
     </a>
     
     <div class="hidden lg:flex flex-grow justify-center gap-6 xl:gap-8 items-center z-50">
-      <a href="/about" class="text-sm font-bold text-text-primary hover:text-primary transition-colors">Leadership</a>
+      <div class="about-menu relative group">
+        <button type="button" class="about-menu-btn flex items-center gap-1 text-sm font-bold text-text-primary hover:text-primary group-focus-within:text-primary transition-colors" aria-haspopup="true" aria-expanded="false">
+          About
+          <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <!-- pt-3 bridges the gap so the menu stays open while the pointer moves down -->
+        <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150">
+          <div class="w-56 bg-white rounded-xl shadow-lg border border-gray-100 py-2">
+            <a href="/about#leadership" class="block px-4 py-2 text-sm font-bold text-text-primary hover:bg-bg-primary hover:text-primary transition-colors">Leadership</a>
+            <a href="/transparency" class="block px-4 py-2 text-sm font-bold text-text-primary hover:bg-bg-primary hover:text-primary transition-colors">Monthly meeting minutes</a>
+            <a href="/about#our-story" class="block px-4 py-2 text-sm font-bold text-text-primary hover:bg-bg-primary hover:text-primary transition-colors">Our story</a>
+          </div>
+        </div>
+      </div>
       <a href="/events" class="text-sm font-bold text-text-primary hover:text-primary transition-colors">Events</a>
       <a href="/impact" class="text-sm font-bold text-text-primary hover:text-primary transition-colors">Impact</a>
       <a href="/research" class="text-sm font-bold text-text-primary hover:text-primary transition-colors">Literature</a>
@@ -42,7 +55,14 @@ import globalSettings from '../content/settings/global.json';
   <!-- Mobile Menu Dropdown -->
   <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full bg-bg-primary border-b border-bg-secondary shadow-lg z-40">
     <div class="flex flex-col px-6 py-4 space-y-4">
-      <a href="/about" class="text-base font-bold text-text-primary hover:text-primary transition-colors">Leadership</a>
+      <div>
+        <p class="text-base font-bold text-text-primary">About</p>
+        <div class="flex flex-col gap-3 mt-3 pl-4 border-l-2 border-bg-secondary">
+          <a href="/about#leadership" class="text-base text-text-primary hover:text-primary transition-colors">Leadership</a>
+          <a href="/transparency" class="text-base text-text-primary hover:text-primary transition-colors">Monthly meeting minutes</a>
+          <a href="/about#our-story" class="text-base text-text-primary hover:text-primary transition-colors">Our story</a>
+        </div>
+      </div>
       <a href="/events" class="text-base font-bold text-text-primary hover:text-primary transition-colors">Events</a>
       <a href="/impact" class="text-base font-bold text-text-primary hover:text-primary transition-colors">Impact</a>
       <a href="/research" class="text-base font-bold text-text-primary hover:text-primary transition-colors">Literature</a>
@@ -57,6 +77,19 @@ import globalSettings from '../content/settings/global.json';
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+    // About dropdown: keep aria-expanded in step with hover/focus
+    document.querySelectorAll('.about-menu').forEach((menu) => {
+      const btn = menu.querySelector('.about-menu-btn');
+      const set = (open) => btn?.setAttribute('aria-expanded', String(open));
+      menu.addEventListener('mouseenter', () => set(true));
+      menu.addEventListener('mouseleave', () => set(menu.contains(document.activeElement)));
+      menu.addEventListener('focusin', () => set(true));
+      menu.addEventListener('focusout', (e) => { if (!menu.contains(e.relatedTarget)) set(false); });
+      menu.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { set(false); (document.activeElement as HTMLElement)?.blur(); }
+      });
+    });
 
     if (mobileMenuBtn && mobileMenu) {
       const toggleMenu = () => {
