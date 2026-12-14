@@ -17,8 +17,8 @@ const leadership = leadershipUnordered.sort((a, b) => (a.data.order || 0) - (b.d
 
 const historyHtml = aboutContent?.data.history_content ? marked.parse(aboutContent.data.history_content) : '';
 ---
-<Layout title="Leadership">
-  <section class="py-24 bg-bg-primary text-secondary relative overflow-hidden">
+<Layout title="About">
+  <section id="leadership" class="scroll-mt-20 py-24 bg-bg-primary text-secondary relative overflow-hidden">
     <!-- Subtle background accent -->
     <div class="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-primary opacity-5 rounded-full blur-3xl pointer-events-none"></div>
     <div class="container mx-auto px-6 relative z-10">
@@ -45,7 +45,7 @@ const historyHtml = aboutContent?.data.history_content ? marked.parse(aboutConte
     </div>
   </section>
 
-  <section class="py-24 bg-primary relative">
+  <section id="our-story" class="scroll-mt-20 py-24 bg-primary relative">
     <div class="container mx-auto px-6 max-w-4xl">
       <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 md:p-14 shadow-xl border border-white/20">
         <h2 class="text-4xl md:text-5xl font-bold mb-8 text-white">{aboutContent?.data.history_title}</h2>
