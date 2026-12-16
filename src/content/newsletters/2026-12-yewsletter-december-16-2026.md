@@ -35,8 +35,8 @@ customBlocks:
   - type: callout
     title: Get involved - Join a project Circle!
     body: >-
-      Dig in (literally!) to some current projects by joining one of our
-      existing Circles:
+      Dig in (sometimes literally!) to some current projects by joining one of
+      our existing project Circles:
 
 
       - Beyond Screens 
@@ -58,7 +58,7 @@ customBlocks:
       - District Climate Action Plan Support
 
 
-      Email ecoptohvrsd@gmail.com if you are interested in being part of a Circle and to be connected to other Circle members.  
+      Email [ecoptohvrsd@gmail.com](mailto:ecoptohvrsd@gmail.com) if you are interested in being part of a Circle and to be connected to other Circle members.  
 
 
       Have a passion for another initiative to promote Youth and Earth Well-being? Email us to let the Leadership Circle know about your idea!
