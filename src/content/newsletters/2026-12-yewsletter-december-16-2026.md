@@ -5,12 +5,12 @@ sendDate: 2026-12-16T21:00:00.000Z
 intro: >-
   It's been a busy month! We've seen progress from our district leadership in
   response to the Beyond Screens circle petition (and there are still ways to
-  help keep this movement rolling!), our November general ecoPTO meeting was a
+  help keep this movement rolling!), our December general ecoPTO meeting was a
   wonderful conversation with BT staff, and there are many ways to get  involved
   with existing ecoPTO project Circles - or propose your own!
 
 
-  Join us next week for a virtual mid-month check-in, mark your calendar for our January general meeting (at HES), and read on for other events and Circle updates as we close out a productive 2026 and enter the New Year with Y.E.W.
+  Join us 12/22 for a virtual mid-month check-in, mark your calendar for our January general meeting 1/6 (at HES), and read on for other events and Circle updates as we close out a productive 2026 and enter the New Year with Y.E.W.
 includeEvents: true
 includeNews: false
 customBlocks:
@@ -57,10 +57,14 @@ customBlocks:
 
       - Nature-based Curriculum
 
+      - Self-Identity
+
+      - Hands-on Learning with external partners
+
       - District Climate Action Plan Support
 
 
-      Email ecoptohvrsd@gmail.org if you are interested in being part of a Circle and to be connected to other Circle members.  
+      Email ecoptohvrsd@gmail.com if you are interested in being part of a Circle and to be connected to other Circle members.  
 
 
       Have a passion for another initiative to promote Youth and Earth Well-being? Email us to let the Leadership Circle know about your idea!
@@ -76,5 +80,6 @@ closing: >-
 
 
   Karen Le Morvan (for ecoPTO Communications)
-status: draft
+testEmail: karen.lemorvan@gmail.com
+status: send-test
 ---
