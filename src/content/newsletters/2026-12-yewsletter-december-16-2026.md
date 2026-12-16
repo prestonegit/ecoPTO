@@ -18,17 +18,13 @@ customBlocks:
     title: Beyond Screens Circle Updates
     body: >-
       At this week's BOE meeting, Dr. Treece presented on work to set up
-      **digital guardrails and screentime limits**  ([35 min
-      mark](https://www.youtube.com/watch?v=beaf30CYi-k&list=PLqHK2EJ9pPbZXSWdETQg5AVj7UZzrA9QE&index=1)),
-      building on public comments from ecoPTO and allies and board discussion
-      from the Nov. meeting ([covered by Mercer
+      **digital guardrails and screentime limits**, building on public comments
+      from ecoPTO and allies and board discussion from the Nov. meeting (which
+      was [covered here by Mercer
       Me](https://mercerme.com/hopewell-valley-schools-move-toward-screen-time-limits-as-parents-and-students-call-for-change/).)
 
 
       **You can help this effort statewide** by signing a [Skills Over Screens Act **LETTER OF SUPPORT**](https://docs.google.com/forms/d/e/1FAIpQLScHaj4NZNzaMMwO5PStcvvke5d-4KxlAYKIGDI--5QrHhMVMg/viewform) as our NJ legislators are currently drafting bills that would set age-appropriate limits on screens in school, require companies selling ed tech to prove their products are safe, effective, and protect student privacy, and teach kids media and AI literacy. A strong list of parent &amp; educator signatures shows legislators this matters to their constituents.
-
-
-      (Click here ([bills 1&amp;2](https://docs.google.com/document/d/1WizVyVv3yb7eZsk8NiPVkCpaZ06psGxyLeR7ybxf9No/edit?usp=sharing)) to see the model legislation guiding this bill) 
 
 
       And  mark your calendar and come out to **January's HVRSD board meeting (1/25)** as we continue to voice support for  accountability and transparency in our district's work to ensure that educational technology is intentional, safe, and beneficial for student learning and well-being.
