@@ -80,9 +80,9 @@ closing: >-
 
 
   Karen Le Morvan (for ecoPTO Communications)
-lastTestSentAt: 2026-12-16T14:14:16.162Z
-lastTestHash: sha256-87e2622af15eded1b05efeac2f827308dcf60c1f52d3d7f5ed3fda0c794caf95
+lastTestSentAt: 2026-12-16T14:18:58.052Z
+lastTestHash: sha256-92058c11abd7607dfca545cd3fd200f901548475ee18b8cdb25cce0bcfb695a3
 testEmail: karen.lemorvan@gmail.com
-status: send-test
+status: draft
 confirmSend: false
 ---
