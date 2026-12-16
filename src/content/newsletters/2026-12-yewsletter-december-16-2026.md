@@ -4,7 +4,7 @@ preheader: "Get your YEWsnews here: updates, events, and ways to help!"
 sendDate: 2026-12-16T21:00:00.000Z
 intro: >-
   It's been a busy month! We've seen progress from our district leadership in
-  response to the Beyond Screens circle petition (and there are still ways to
+  response to the Beyond Screens Circle petition (and there are still ways to
   help keep this movement rolling!), our December general ecoPTO meeting was a
   wonderful conversation with BT staff, and there are many ways to get  involved
   with existing ecoPTO project Circles - or propose your own!
