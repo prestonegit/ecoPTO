@@ -5,7 +5,7 @@ sendDate: 2026-12-16T21:00:00.000Z
 intro: >-
   It's been a busy month! We've seen progress from our district leadership in
   response to the Beyond Screens circle petition (and there are still ways to
-  help keep this movement rolling!), our November general meeting was a
+  help keep this movement rolling!), our November general ecoPTO meeting was a
   wonderful conversation with BT staff, and there are many ways to get  involved
   with existing ecoPTO project Circles - or propose your own!
 
@@ -38,5 +38,43 @@ customBlocks:
 
 
       And  mark your calendar and come out to January's HVRSD board meeting (1/25) as we continue to voice support for accountability and transparency in our district's work to ensure that educational technology is intentional, safe, and beneficial for student learning and well-being.
+  - type: callout
+    title: Get involved - Join a project Circle!
+    body: >-
+      Dig in (literally!) to some current projects by joining one of our
+      existing Circles:
+
+
+      - Beyond Screens 
+
+      - Native Seed Sowing Extravaganza 
+
+      - Loose Parts Play
+
+      - Extending Recess
+
+      - Social-Emotional Learning
+
+      - Nature-based Curriculum
+
+      - District Climate Action Plan Support
+
+
+      Email ecoptohvrsd@gmail.org if you are interested in being part of a Circle and to be connected to other Circle members.  
+
+
+      Have a passion for another initiative to promote Youth and Earth Well-being? Email us to let the Leadership Circle know about your idea!
+closing: >-
+  See you at an upcoming event or meeting (and read the [minutes from Dec.
+  here](https://docs.google.com/document/d/1Teig6ucIzlsffu3uN5gCQOKT5Dp2svmH6gqJnQOCfS0/edit?usp=sharing)).
+
+
+  Thank you for showing up, putting in the work, and adding your voice to our collective call for action.
+
+
+  Grateful for Y.E.W.,
+
+
+  Karen Le Morvan (for ecoPTO Communications)
 status: draft
 ---
