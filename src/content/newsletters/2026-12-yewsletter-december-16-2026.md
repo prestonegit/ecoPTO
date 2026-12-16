@@ -25,10 +25,10 @@ customBlocks:
       for Dr. Treece's update on work to set up digital guardrails and
       screentime limits from the Dec. meeting (35 min mark). You can also read
       Mercer Me coverage of the November meeting
-      [here](https://mercerme.com/hvrsd-plans-screen-time-limits-as-parents-push-for-more-intentional-technology-use/).
+      [here](https://mercerme.com/hopewell-valley-schools-move-toward-screen-time-limits-as-parents-and-students-call-for-change/).
 
 
-      **You can help this effort statewide** by signing a **[LETTER OF SUPPORT](https://docs.google.com/forms/d/e/1FAIpQLScHaj4NZNzaMMwO5PStcvvke5d-4KxlAYKIGDI--5QrHhMVMg/viewform.)** as our NJ legislators are currently drafting bills that would set age-appropriate limits on screens in school, require companies selling ed tech to prove their products are safe, effective, and protect student privacy, and teach kids media and AI literacy. A strong list of parent &amp; educator signatures shows legislators this matters to their constituents.
+      **You can help this effort statewide** by signing a [**LETTER OF SUPPORT**](https://docs.google.com/forms/d/e/1FAIpQLScHaj4NZNzaMMwO5PStcvvke5d-4KxlAYKIGDI--5QrHhMVMg/viewform.) as our NJ legislators are currently drafting bills that would set age-appropriate limits on screens in school, require companies selling ed tech to prove their products are safe, effective, and protect student privacy, and teach kids media and AI literacy. A strong list of parent &amp; educator signatures shows legislators this matters to their constituents.
 
 
       **Sign here:** [Skills Over Screens Act Letter of Support](https://docs.google.com/forms/d/e/1FAIpQLScHaj4NZNzaMMwO5PStcvvke5d-4KxlAYKIGDI--5QrHhMVMg/viewform?usp=sharing&ouid=114533613586228149318)
@@ -80,9 +80,9 @@ closing: >-
 
 
   Karen Le Morvan (for ecoPTO Communications)
-testEmail: karen.lemorvan@gmail.com
-status: draft
-confirmSend: false
 lastTestSentAt: 2026-12-16T14:14:16.162Z
 lastTestHash: sha256-87e2622af15eded1b05efeac2f827308dcf60c1f52d3d7f5ed3fda0c794caf95
+testEmail: karen.lemorvan@gmail.com
+status: send-test
+confirmSend: false
 ---
