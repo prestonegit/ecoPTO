@@ -28,7 +28,7 @@ customBlocks:
       [here](https://mercerme.com/hopewell-valley-schools-move-toward-screen-time-limits-as-parents-and-students-call-for-change/).
 
 
-      **You can help this effort statewide** by signing a [**LETTER OF SUPPORT**](https://docs.google.com/forms/d/e/1FAIpQLScHaj4NZNzaMMwO5PStcvvke5d-4KxlAYKIGDI--5QrHhMVMg/viewform.) as our NJ legislators are currently drafting bills that would set age-appropriate limits on screens in school, require companies selling ed tech to prove their products are safe, effective, and protect student privacy, and teach kids media and AI literacy. A strong list of parent &amp; educator signatures shows legislators this matters to their constituents.
+      **You can help this effort statewide** by signing a [**LETTER OF SUPPORT**](https://docs.google.com/forms/d/e/1FAIpQLScHaj4NZNzaMMwO5PStcvvke5d-4KxlAYKIGDI--5QrHhMVMg/viewform) as our NJ legislators are currently drafting bills that would set age-appropriate limits on screens in school, require companies selling ed tech to prove their products are safe, effective, and protect student privacy, and teach kids media and AI literacy. A strong list of parent &amp; educator signatures shows legislators this matters to their constituents.
 
 
       **Sign here:** [Skills Over Screens Act Letter of Support](https://docs.google.com/forms/d/e/1FAIpQLScHaj4NZNzaMMwO5PStcvvke5d-4KxlAYKIGDI--5QrHhMVMg/viewform?usp=sharing&ouid=114533613586228149318)
@@ -83,6 +83,6 @@ closing: >-
 lastTestSentAt: 2026-12-16T14:18:58.052Z
 lastTestHash: sha256-92058c11abd7607dfca545cd3fd200f901548475ee18b8cdb25cce0bcfb695a3
 testEmail: karen.lemorvan@gmail.com
-status: draft
+status: send-test
 confirmSend: false
 ---
