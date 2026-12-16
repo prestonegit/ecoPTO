@@ -1,0 +1,74 @@
+{
+  "slug": "2026-12-yewsletter-december-16-2026",
+  "data": {
+    "subject": "YEWsletter - December 16, 2026",
+    "preheader": "Get your YEWsnews here: updates, events, and ways to help!",
+    "sendDate": "2026-12-16T21:00:00.000Z",
+    "intro": "It's been a busy month! We've seen progress from our district leadership in response to the Beyond Screens Circle petition (and there are still ways to help keep this movement rolling!), our December general ecoPTO meeting was a wonderful conversation with BT staff, and there are many ways to get  involved with existing ecoPTO project Circles - or propose your own!\n\nSee below for Circle updates and upcoming meeting &amp; event dates as we close out a productive 2026 and enter the New Year with Y.E.W.!",
+    "includeEvents": true,
+    "includeNews": false,
+    "customBlocks": [
+      {
+        "type": "story",
+        "title": "Beyond Screens Circle Updates",
+        "body": "At this week's BOE meeting, Dr. Treece presented on work to set up **digital guardrails and screentime limits**, building on public comments from ecoPTO and allies and board discussion from the Nov. meeting (which was [covered here by Mercer Me](https://mercerme.com/hopewell-valley-schools-move-toward-screen-time-limits-as-parents-and-students-call-for-change/).)\n\n**You can help this effort statewide** by signing a [**Skills Over Screens Act LETTER OF SUPPORT**](https://docs.google.com/forms/d/e/1FAIpQLScHaj4NZNzaMMwO5PStcvvke5d-4KxlAYKIGDI--5QrHhMVMg/viewform) as our NJ legislators are currently drafting bills that would set age-appropriate limits on screens in school, require companies selling ed tech to prove their products are safe, effective, and protect student privacy, and teach kids media and AI literacy. A strong list of parent &amp; educator signatures shows legislators this matters to their constituents.\n\nAnd  mark your calendar and come out to **January's HVRSD board meeting (1/25)** as we continue to voice support for  accountability and transparency in our district's work to ensure that educational technology is intentional, safe, and beneficial for student learning and well-being."
+      },
+      {
+        "type": "callout",
+        "title": "Get involved - Join a project Circle!",
+        "body": "Dig in (sometimes literally!) to some current projects by joining one of our existing project Circles:\n\n- Beyond Screens \n- Native Seed Sowing Extravaganza \n- Loose Parts Play\n- Extending Recess\n- Social-Emotional Learning\n- Nature-based Curriculum\n- Self-Identity\n- Hands-on Learning with external partners\n- District Climate Action Plan Support\n\nEmail [ecoptohvrsd@gmail.com](mailto:ecoptohvrsd@gmail.com) if you are interested in being part of a Circle and to be connected to other Circle members.  \n\nHave a passion for another initiative to promote Youth and Earth Well-being? Email us to let the Leadership Circle know about your idea!"
+      }
+    ],
+    "closing": "See you at an upcoming event or meeting (and read the [minutes from Dec. here](https://docs.google.com/document/d/1Teig6ucIzlsffu3uN5gCQOKT5Dp2svmH6gqJnQOCfS0/edit?usp=sharing)).\n\nThank you for showing up, putting in the work, and adding your voice to our collective call for action.\n\nGrateful for Y.E.W.,\n\nKaren Le Morvan (for ecoPTO Communications)",
+    "lastTestSentAt": "2026-12-16T22:01:05.323Z",
+    "lastTestHash": "sha256-801180b9b00a00a1c4ec2d548a993f84f70a5e8a49e4a53bbb8b1c631cec11a9",
+    "testEmail": "karen.lemorvan@gmail.com",
+    "status": "send-now-confirmed",
+    "confirmSend": false
+  },
+  "broadcastId": "8a4c30d2-a582-4308-acb1-c8f83867a4ce",
+  "sentAt": "2026-12-16T22:04:09.578Z",
+  "events": [
+    {
+      "slug": "2026-12-16-ecopto-after-hours",
+      "title": "ecoPTO After Hours",
+      "eventDate": "2026-12-23T01:00:00.000Z",
+      "dateOverride": null,
+      "location": "Join the Google Meet at https://meet.google.com/hma-fqsn-pxh",
+      "cardDescription": "A new mid-month virtual check-in with the Y.E.W. Crew, Tuesday, December 22, from 8pm – 9pm. ",
+      "image": "/assets/images/sociology.gif",
+      "externalUrl": "https://meet.google.com/hma-fqsn-pxh"
+    },
+    {
+      "slug": "2026-11-18-ecopto-monthly-meeting",
+      "title": "ecoPTO Monthly Meeting",
+      "eventDate": "2027-01-06T23:00:00.000Z",
+      "dateOverride": null,
+      "location": "Hopewell Elementary School media center (35 Princeton Ave, Hopewell, NJ 08525)",
+      "cardDescription": "Mark your calendar for our monthly general meeting on Wednesday January 6 at 6pm at Hopewell Elementary School (media center).",
+      "image": "/assets/images/hopewell_elementary_hvrsd_1-scaled-3010353910.jpg",
+      "externalUrl": null
+    },
+    {
+      "slug": "2026-12-16-prep-event-for-native-seed-sowing-extravaganza",
+      "title": "Prep Event for Native Seed Sowing Extravaganza",
+      "eventDate": "2027-01-10T16:00:00.000Z",
+      "dateOverride": null,
+      "location": "Hopewell Train Station",
+      "cardDescription": "Help us prep the jugs for our 1/23 Native Seed Sowing Extravaganza at this prep event at the Hopewell Train Station on Jan 10, 11am-1:30pm.",
+      "image": "/assets/images/seed-preop.jpg",
+      "externalUrl": "https://punchbowl.com/g/24xjg99pr0 "
+    },
+    {
+      "slug": "2026-12-15-native-seed-sowing-extravaganza-2027",
+      "title": "Save the Date: Native Seed Sowing Extravaganza 2027",
+      "eventDate": "2027-01-23T15:00:00.000Z",
+      "dateOverride": null,
+      "location": "Timberlane Middle School",
+      "cardDescription": "Hands On Event - work with experts and leave with your choice of 70+ native seeds sown in germination jugs. Save the date and stay tuned for details.",
+      "image": "/assets/images/screenshot-2026-01-20-210058.png",
+      "externalUrl": ""
+    }
+  ],
+  "news": []
+}

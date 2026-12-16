@@ -73,6 +73,7 @@ closing: >-
 lastTestSentAt: 2026-12-16T22:01:05.323Z
 lastTestHash: sha256-801180b9b00a00a1c4ec2d548a993f84f70a5e8a49e4a53bbb8b1c631cec11a9
 testEmail: karen.lemorvan@gmail.com
-status: send-now-confirmed
+status: sent
 confirmSend: false
+resendBroadcastId: 8a4c30d2-a582-4308-acb1-c8f83867a4ce
 ---
