@@ -43,6 +43,14 @@ const Markdown = ({ source, style }) => (
 // blob: and data: URLs are editor previews of an image uploaded but not yet deployed; they
 // are already absolute; prefixing the site URL onto them produces a dead link. Real sends
 // only ever carry /public paths, so this changes nothing in an actual email.
+// Events and news render where their marker blocks sit; an issue without a marker (every
+// issue written before markers existed) gets the section after its blocks, as it always did.
+export const SECTION_TYPES = ['events', 'news'];
+export const withSections = (blocks = []) => [
+  ...blocks,
+  ...SECTION_TYPES.filter((t) => !blocks.some((b) => b && b.type === t)).map((type) => ({ type })),
+];
+
 const absolute = (src, siteUrl) => (/^(https?:|blob:|data:)/.test(src || '') ? src : `${siteUrl}${src}`);
 
 export const Newsletter = ({
@@ -52,7 +60,7 @@ export const Newsletter = ({
   siteUrl = ORG.siteUrl,
   unsubscribeUrl = BROADCAST_UNSUBSCRIBE_TOKEN,
 }) => {
-  const blocks = data.customBlocks || [];
+  const blocks = withSections(data.customBlocks || []);
   const files = (data.attachments || []).filter((a) => a && a.file);
 
   return (
@@ -100,9 +108,47 @@ export const Newsletter = ({
             {data.intro && <Markdown source={data.intro} style={{ color: BRAND.text, lineHeight: 1.6 }} />}
           </Section>
 
-          {/* Custom blocks */}
+          {/* Custom blocks, with the events and news sections wherever they were placed */}
           {blocks.map((b, i) => {
             if (!b) return null;
+            if (b.type === 'events') {
+              if (!data.includeEvents || events.length === 0) return null;
+              return (
+                <Section key={i} style={{ margin: '8px 32px 24px', padding: '24px 0 0', borderTop: `2px solid ${BRAND.bgMuted}` }}>
+                  <Heading as="h2" style={{ fontFamily: fontSerif, color: BRAND.primary, fontSize: 26, margin: '0 0 8px' }}>Upcoming Events</Heading>
+                  {data.eventsIntro && <Text style={{ color: BRAND.textMuted, marginTop: 0 }}>{data.eventsIntro}</Text>}
+                  {events.map((e) => (
+                    <Section key={e.slug} style={{ padding: 16, marginBottom: 12, border: `1px solid ${BRAND.bgMuted}`, borderRadius: 12 }}>
+                      <Link href={e.externalUrl || `${siteUrl}/events/${e.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+                        <Heading as="h3" style={{ fontFamily: fontSerif, color: BRAND.primary, fontSize: 18, margin: '0 0 4px' }}>{e.title}</Heading>
+                        <Text style={{ color: BRAND.textMuted, fontSize: 13, margin: '0 0 8px' }}>
+                          {formatEventDate(e.eventDate, e.dateOverride)}{e.location ? ` · ${e.location}` : ''}
+                        </Text>
+                        {e.cardDescription && <Text style={{ color: BRAND.text, fontSize: 14, margin: 0 }}>{e.cardDescription}</Text>}
+                      </Link>
+                    </Section>
+                  ))}
+                </Section>
+              );
+            }
+            if (b.type === 'news') {
+              if (!data.includeNews || news.length === 0) return null;
+              return (
+                <Section key={i} style={{ margin: '8px 32px 24px', padding: '24px 0 0', borderTop: `2px solid ${BRAND.bgMuted}` }}>
+                  <Heading as="h2" style={{ fontFamily: fontSerif, color: BRAND.primary, fontSize: 26, margin: '0 0 8px' }}>Latest News</Heading>
+                  {data.newsIntro && <Text style={{ color: BRAND.textMuted, marginTop: 0 }}>{data.newsIntro}</Text>}
+                  {news.map((n) => (
+                    <Section key={n.slug} style={{ padding: '12px 0', borderBottom: `1px solid ${BRAND.bgMuted}` }}>
+                      <Link href={`${siteUrl}/news/${n.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+                        <Heading as="h3" style={{ fontFamily: fontSerif, color: BRAND.primary, fontSize: 18, margin: '0 0 4px' }}>{n.title}</Heading>
+                        <Text style={{ color: BRAND.textMuted, fontSize: 12, margin: '0 0 6px' }}>{n.author} · {formatNewsDate(n.pubDate)}</Text>
+                        {n.description && <Text style={{ color: BRAND.text, fontSize: 14, margin: 0 }}>{n.description}</Text>}
+                      </Link>
+                    </Section>
+                  ))}
+                </Section>
+              );
+            }
             if (b.type === 'callout') {
               return (
                 <Section key={i} style={{ margin: '0 32px 24px', padding: 20, background: BRAND.secondary, borderRadius: 12 }}>
@@ -142,42 +188,6 @@ export const Newsletter = ({
             }
             return null;
           })}
-
-          {/* Events */}
-          {data.includeEvents && events.length > 0 && (
-            <Section style={{ margin: '8px 32px 24px', padding: '24px 0 0', borderTop: `2px solid ${BRAND.bgMuted}` }}>
-              <Heading as="h2" style={{ fontFamily: fontSerif, color: BRAND.primary, fontSize: 26, margin: '0 0 8px' }}>Upcoming Events</Heading>
-              {data.eventsIntro && <Text style={{ color: BRAND.textMuted, marginTop: 0 }}>{data.eventsIntro}</Text>}
-              {events.map((e) => (
-                <Section key={e.slug} style={{ padding: 16, marginBottom: 12, border: `1px solid ${BRAND.bgMuted}`, borderRadius: 12 }}>
-                  <Link href={e.externalUrl || `${siteUrl}/events/${e.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-                    <Heading as="h3" style={{ fontFamily: fontSerif, color: BRAND.primary, fontSize: 18, margin: '0 0 4px' }}>{e.title}</Heading>
-                    <Text style={{ color: BRAND.textMuted, fontSize: 13, margin: '0 0 8px' }}>
-                      {formatEventDate(e.eventDate, e.dateOverride)}{e.location ? ` · ${e.location}` : ''}
-                    </Text>
-                    {e.cardDescription && <Text style={{ color: BRAND.text, fontSize: 14, margin: 0 }}>{e.cardDescription}</Text>}
-                  </Link>
-                </Section>
-              ))}
-            </Section>
-          )}
-
-          {/* News */}
-          {data.includeNews && news.length > 0 && (
-            <Section style={{ margin: '8px 32px 24px', padding: '24px 0 0', borderTop: `2px solid ${BRAND.bgMuted}` }}>
-              <Heading as="h2" style={{ fontFamily: fontSerif, color: BRAND.primary, fontSize: 26, margin: '0 0 8px' }}>Latest News</Heading>
-              {data.newsIntro && <Text style={{ color: BRAND.textMuted, marginTop: 0 }}>{data.newsIntro}</Text>}
-              {news.map((n) => (
-                <Section key={n.slug} style={{ padding: '12px 0', borderBottom: `1px solid ${BRAND.bgMuted}` }}>
-                  <Link href={`${siteUrl}/news/${n.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-                    <Heading as="h3" style={{ fontFamily: fontSerif, color: BRAND.primary, fontSize: 18, margin: '0 0 4px' }}>{n.title}</Heading>
-                    <Text style={{ color: BRAND.textMuted, fontSize: 12, margin: '0 0 6px' }}>{n.author} · {formatNewsDate(n.pubDate)}</Text>
-                    {n.description && <Text style={{ color: BRAND.text, fontSize: 14, margin: 0 }}>{n.description}</Text>}
-                  </Link>
-                </Section>
-              ))}
-            </Section>
-          )}
 
           {/* Files — hosted links, not attachments.
               Resend broadcasts cannot carry attachments, and linked files keep the

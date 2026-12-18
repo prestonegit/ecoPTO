@@ -227,7 +227,8 @@ const newslettersCollection = defineCollection({
     includeNews: z.boolean().default(true),
     newsIntro: z.string().optional(),
     customBlocks: z.array(z.object({
-      type: z.enum(['callout', 'story', 'image', 'button']),
+      // 'events' and 'news' carry no content: they mark where those sections go.
+      type: z.enum(['callout', 'story', 'image', 'button', 'events', 'news']),
       title: z.string().optional(),
       body: z.string().optional(),
       image: z.string().optional(),

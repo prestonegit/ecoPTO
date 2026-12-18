@@ -57,13 +57,28 @@ export const config = {
         { label: "Line above the news", name: "newsIntro", widget: "string", required: false },
 
         {
-          label: "Extra blocks",
+          label: "Blocks",
           label_singular: "Block",
           name: "customBlocks",
+          hint: "Add “Upcoming events here” or “Latest news here” to place those sections between blocks. Without them, events and news come after the blocks.",
           widget: "list",
           required: false,
           summary: "{{fields.type}}: {{fields.title}}",
           types: [
+            {
+              label: "Upcoming events here",
+              name: "events",
+              widget: "object",
+              summary: "Upcoming events",
+              fields: [{ label: "Type", name: "type", widget: "hidden", default: "events" }],
+            },
+            {
+              label: "Latest news here",
+              name: "news",
+              widget: "object",
+              summary: "Latest news",
+              fields: [{ label: "Type", name: "type", widget: "hidden", default: "news" }],
+            },
             {
               label: "Callout",
               name: "callout",
