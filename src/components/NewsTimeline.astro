@@ -1,6 +1,6 @@
 ---
 // Where the screen-time effort stands, as a line that draws itself forward.
-// Update the stops as the district moves (e.g. add the January board date once it's set).
+// Update the stops as the district moves: mark the old "now" past, the newest event "now".
 import { PETITION_SITE_URL, PETITION_SIGNATURES } from '../data/petition';
 
 const MERCERME = 'https://mercerme.com/hvrsd-plans-screen-time-limits-as-parents-push-for-more-intentional-technology-use/';
@@ -17,20 +17,18 @@ const stops = [
     title: 'A packed board room',
     text: 'Parents and students speak up, and the board adopts a goal to set maximum screen time.',
     source: MERCERME,
-    state: 'now',
+    state: 'past',
   },
   {
     date: 'Dec 14',
-    title: 'Next board meeting',
-    text: '6:30 PM in the Central High School Community Room, 259 Pennington–Titusville Road, Pennington. Watch live or attend in person.',
-    source: 'https://www.hvrsd.org/article/3655342',
-    sourceLabel: 'District notice and livestream',
-    state: 'next',
+    title: 'Guardrails take shape',
+    text: 'Dr. Treece presents the district’s work on digital guardrails and screen-time limits to the board.',
+    state: 'now',
   },
   {
-    date: 'January',
-    title: 'Limits expected',
-    text: 'The district aims to have limits in place. We’ll be there to see it through.',
+    date: 'Jan 25',
+    title: 'Next board meeting',
+    text: 'Limits are expected around January. Come out and keep voicing support for ed tech that’s intentional, safe and good for kids.',
     state: 'next',
   },
 ];
@@ -112,8 +110,8 @@ const stops = [
       height: var(--road);
     }
     .road-ahead { background: repeating-linear-gradient(to right, #D9C3AE 0 8px, transparent 8px 16px); }
-    /* Walked portion: first stop to the second (of four) */
-    .road-walked { right: calc(200% / 3); }
+    /* Walked portion: first stop to the third (of four) */
+    .road-walked { right: calc(100% / 3); }
     .road-stop { text-align: center; }
     .road-stop p, .road-stop h3 { margin-left: auto; margin-right: auto; }
     .road-dot { left: calc(50% - var(--dot) / 2); top: 0; }
@@ -137,15 +135,21 @@ const stops = [
       const mm = gsap.matchMedia();
       mm.add({ wide: '(min-width: 768px)', narrow: '(max-width: 767px)' }, (c) => {
         const wide = c.conditions?.wide;
-        const walked = root.querySelector(wide ? '.road-walked' : '.road-seg.is-walked');
+        const walked = root.querySelectorAll(wide ? '.road-walked' : '.road-seg.is-walked');
         const ahead = root.querySelectorAll(wide ? '.road-ahead' : '.road-seg.is-ahead');
         const stops = root.querySelectorAll('.road-stop');
-        gsap.timeline({ scrollTrigger: { trigger: root.querySelector('.road'), start: 'top 85%', once: true } })
+        const reveal = { opacity: 0, y: 10, duration: 0.45, ease: 'power2.out' };
+        const tl = gsap.timeline({ scrollTrigger: { trigger: root.querySelector('.road'), start: 'top 85%', once: true } })
           .from(ahead, { opacity: 0, duration: 0.4 })
-          .from(stops[0], { opacity: 0, y: 10, duration: 0.45, ease: 'power2.out' }, 0)
-          .from(walked, { [wide ? 'scaleX' : 'scaleY']: 0, duration: 0.9, ease: 'power2.inOut' }, 0.2)
-          .from(stops[1], { opacity: 0, y: 10, duration: 0.45, ease: 'power2.out' }, 0.85)
-          .from([stops[2], stops[3]], { opacity: 0, y: 10, duration: 0.45, ease: 'power2.out', stagger: 0.15 }, 1.15);
+          .from(stops[0], { ...reveal }, 0);
+        // The line is walked one stop at a time, and each stop appears as the line reaches it.
+        // Wide: one line across the walked stops. Narrow: one segment per walked stop.
+        const legs = root.querySelectorAll('.road-stop.is-past').length; // each past stop leads one walked leg
+        const leg = 0.6;
+        if (wide) tl.from(walked, { scaleX: 0, duration: leg * legs, ease: 'none' }, 0.2);
+        else tl.from(walked, { scaleY: 0, duration: leg, ease: 'none', stagger: leg }, 0.2);
+        for (let k = 1; k <= legs && k < stops.length; k++) tl.from(stops[k], { ...reveal }, 0.2 + leg * k - 0.15);
+        for (let k = legs + 1; k < stops.length; k++) tl.from(stops[k], { ...reveal }, 0.2 + leg * legs + 0.15 * (k - legs));
       });
     }, root);
   }
