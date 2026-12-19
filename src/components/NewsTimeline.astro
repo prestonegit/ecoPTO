@@ -138,13 +138,18 @@ const stops = [
         const walked = root.querySelectorAll(wide ? '.road-walked' : '.road-seg.is-walked');
         const ahead = root.querySelectorAll(wide ? '.road-ahead' : '.road-seg.is-ahead');
         const stops = root.querySelectorAll('.road-stop');
-        gsap.timeline({ scrollTrigger: { trigger: root.querySelector('.road'), start: 'top 85%', once: true } })
+        const reveal = { opacity: 0, y: 10, duration: 0.45, ease: 'power2.out' };
+        const tl = gsap.timeline({ scrollTrigger: { trigger: root.querySelector('.road'), start: 'top 85%', once: true } })
           .from(ahead, { opacity: 0, duration: 0.4 })
-          .from(stops[0], { opacity: 0, y: 10, duration: 0.45, ease: 'power2.out' }, 0)
-          .from(walked, { [wide ? 'scaleX' : 'scaleY']: 0, duration: 1.2, ease: 'power2.inOut', stagger: 0.4 }, 0.2)
-          .from(stops[1], { opacity: 0, y: 10, duration: 0.45, ease: 'power2.out' }, 0.75)
-          .from(stops[2], { opacity: 0, y: 10, duration: 0.45, ease: 'power2.out' }, 1.2)
-          .from(stops[3], { opacity: 0, y: 10, duration: 0.45, ease: 'power2.out' }, 1.5);
+          .from(stops[0], { ...reveal }, 0);
+        // The line is walked one stop at a time, and each stop appears as the line reaches it.
+        // Wide: one line across the walked stops. Narrow: one segment per walked stop.
+        const legs = root.querySelectorAll('.road-stop.is-past').length; // each past stop leads one walked leg
+        const leg = 0.6;
+        if (wide) tl.from(walked, { scaleX: 0, duration: leg * legs, ease: 'none' }, 0.2);
+        else tl.from(walked, { scaleY: 0, duration: leg, ease: 'none', stagger: leg }, 0.2);
+        for (let k = 1; k <= legs && k < stops.length; k++) tl.from(stops[k], { ...reveal }, 0.2 + leg * k - 0.15);
+        for (let k = legs + 1; k < stops.length; k++) tl.from(stops[k], { ...reveal }, 0.2 + leg * legs + 0.15 * (k - legs));
       });
     }, root);
   }
