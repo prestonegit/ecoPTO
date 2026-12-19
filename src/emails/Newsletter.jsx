@@ -31,7 +31,10 @@ const formatNewsDate = (iso) => {
   if (!iso) return '';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: TZ });
+  // A date with no time (how the editor saves News dates) parses as UTC midnight, which is
+  // the evening before in Eastern; read those as the calendar date they are.
+  const dateOnly = /T00:00:00(\.000)?Z$/.test(d.toISOString());
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: dateOnly ? 'UTC' : TZ });
 };
 
 const Markdown = ({ source, style }) => (
@@ -139,9 +142,10 @@ export const Newsletter = ({
                   {data.newsIntro && <Text style={{ color: BRAND.textMuted, marginTop: 0 }}>{data.newsIntro}</Text>}
                   {news.map((n) => (
                     <Section key={n.slug} style={{ padding: '12px 0', borderBottom: `1px solid ${BRAND.bgMuted}` }}>
-                      <Link href={`${siteUrl}/news/${n.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+                      {/* Items link out to the article; issues sent before News was links have no url */}
+                      <Link href={n.url || `${siteUrl}/news/${n.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
                         <Heading as="h3" style={{ fontFamily: fontSerif, color: BRAND.primary, fontSize: 18, margin: '0 0 4px' }}>{n.title}</Heading>
-                        <Text style={{ color: BRAND.textMuted, fontSize: 12, margin: '0 0 6px' }}>{n.author} · {formatNewsDate(n.pubDate)}</Text>
+                        <Text style={{ color: BRAND.textMuted, fontSize: 12, margin: '0 0 6px' }}>{[n.source ?? n.author, formatNewsDate(n.pubDate)].filter(Boolean).join(' · ')}</Text>
                         {n.description && <Text style={{ color: BRAND.text, fontSize: 14, margin: 0 }}>{n.description}</Text>}
                       </Link>
                     </Section>

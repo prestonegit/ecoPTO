@@ -32,6 +32,7 @@ import { Resend } from 'resend';
 import Newsletter from '../src/emails/Newsletter.jsx';
 import { ORG, hasPostalAddress } from '../src/config/org.js';
 import { selectNewsletterEvents, MAX_EVENTS } from '../src/lib/newsletter-events.js';
+import { selectNewsletterNews } from '../src/lib/newsletter-news.js';
 import { contentFingerprint } from '../src/utils/newsletter-fingerprint.js';
 import { broadcastName as boundedBroadcastName } from './newsletter-broadcast-name.mjs';
 
@@ -82,17 +83,7 @@ async function loadEvents() {
 }
 
 async function loadNews() {
-  const all = await readCollection(NEWS_DIR);
-  return all
-    .sort((a, b) => new Date(b.data.pubDate) - new Date(a.data.pubDate))
-    .slice(0, 3)
-    .map((n) => ({
-      slug: n.slug,
-      title: n.data.title,
-      author: n.data.author,
-      pubDate: n.data.pubDate instanceof Date ? n.data.pubDate.toISOString() : n.data.pubDate,
-      description: n.data.description ?? '',
-    }));
+  return selectNewsletterNews(await readCollection(NEWS_DIR), Date.now());
 }
 
 const ACTIONABLE = new Set(['ready-to-send', 'send-test', 'send-now', 'send-now-confirmed']);

@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import { selectNewsletterEvents } from '../lib/newsletter-events.js';
+import { selectNewsletterNews } from '../lib/newsletter-news.js';
 
 export async function GET() {
   const events = await getCollection('events');
@@ -18,16 +19,7 @@ export async function GET() {
       externalUrl: e.data.externalUrl ?? null,
     }));
 
-  const latestNews = [...news]
-    .sort((a, b) => new Date(b.data.pubDate) - new Date(a.data.pubDate))
-    .slice(0, 3)
-    .map(n => ({
-      slug: n.id,
-      title: n.data.title,
-      author: n.data.author,
-      pubDate: n.data.pubDate,
-      description: n.data.description ?? '',
-    }));
+  const latestNews = selectNewsletterNews(news, now);
 
   return new Response(JSON.stringify({ events: upcomingEvents, news: latestNews }), {
     headers: { 'Content-Type': 'application/json' },

@@ -5,6 +5,7 @@ import { render } from '@react-email/render';
 import sanitizeHtml from 'sanitize-html';
 import React from 'react';
 import Newsletter from '../../emails/Newsletter.jsx';
+import { selectNewsletterNews } from '../../lib/newsletter-news.js';
 import { ORG } from '../../config/org.js';
 
 // Snapshots written by scripts/push-newsletter.mjs at send time. Using them means an
@@ -45,15 +46,7 @@ const fallbackEvents = async () => {
 };
 const fallbackNews = async () => {
   if (!d.includeNews) return [];
-  const all = await getCollection('news');
-  return all
-    .filter((n) => new Date(n.data.pubDate) <= sentDate)
-    .sort((a, b) => new Date(b.data.pubDate) - new Date(a.data.pubDate))
-    .slice(0, 3)
-    .map((n) => ({
-      slug: n.id, title: n.data.title, author: n.data.author,
-      pubDate: n.data.pubDate, description: n.data.description ?? '',
-    }));
+  return selectNewsletterNews(await getCollection('news'), sentDate);
 };
 
 const events = snapshot?.events ?? (await fallbackEvents());

@@ -160,11 +160,12 @@ const transparencyCollection = defineCollection({
 const newsCollection = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/news' }),
   schema: z.object({
+    // Links to coverage elsewhere (e.g. Mercer Me); the newest one goes in the YEWsletter.
     title: z.string(),
+    url: z.string().url(),
+    source: z.string().optional(),
     description: z.string().optional(),
-    author: z.string(),
     pubDate: z.coerce.date(),
-    image: z.string().optional(),
   }),
 });
 
