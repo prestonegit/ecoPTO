@@ -155,6 +155,35 @@ const BLOCK_TYPES = {
   button: { label: 'Button', blurb: 'A call to action that links somewhere.' },
 };
 
+// Events and news aren't added or removed here (the toggles above do that), but they sit in
+// the list so they can be moved between blocks. Until someone moves one, the issue holds no
+// marker and they render after the blocks, so opening an old issue changes nothing in it.
+const SECTION_ROWS = {
+  events: { label: 'Upcoming events', note: 'Pulled from the site. Move it to change where it appears.' },
+  news: { label: 'Latest news', note: 'Pulled from the site. Move it to change where it appears.' },
+};
+// Stable stand-ins for a section that has no marker yet, so its row keeps one identity.
+const DEFAULT_ROWS = { events: { type: 'events' }, news: { type: 'news' } };
+// Markers sitting at the very end in the default order (events, then news) say nothing the
+// renderer wouldn't assume, so drop them: moving something and moving it back leaves the
+// issue exactly as it was, and doesn't void its test send.
+const withoutDefaultTail = (list) => {
+  const order = Object.keys(SECTION_ROWS);
+  let end = list.length;
+  let k = order.length;
+  while (end > 0 && list[end - 1] && SECTION_ROWS[list[end - 1].type]) {
+    const at = order.indexOf(list[end - 1].type);
+    if (at >= k) break; // out of default order: news above events is a real choice
+    k = at;
+    end -= 1;
+  }
+  return end === list.length ? list : list.slice(0, end);
+};
+const withSectionRows = (list) => [
+  ...list,
+  ...Object.keys(SECTION_ROWS).filter((t) => !list.some((b) => b && b.type === t)).map((t) => DEFAULT_ROWS[t]),
+];
+
 // Shared by the block and file lists.
 //
 // Two bugs shaped this. An upload finishing used to write back the list as it was when the
@@ -210,31 +239,57 @@ function useUndoableRemove(onChange, idOf) {
   return { remove, banner };
 }
 
-export function BlocksEditor({ blocks = [], onChange, onUpload, localUrls }) {
+export function BlocksEditor({ blocks = [], onChange, onUpload, localUrls, sections = {} }) {
   const [adding, setAdding] = useState(false);
   const { idOf, replaced } = useListIdentity();
   const updateById = (id, patch) =>
     onChange((list) => list.map((b) => (idOf(b) === id ? replaced(b, { ...b, ...patch }) : b)));
   const { remove, banner } = useUndoableRemove(onChange, idOf);
+  const shown = (b) => !!b && (!SECTION_ROWS[b.type] || sections[b.type]);
+  // Swap with the nearest row the editor can see, so a hidden section never eats a click.
   const move = (id, dir) =>
-    onChange((list) => {
+    onChange((stored) => {
+      const list = withSectionRows(stored);
       const i = list.findIndex((b) => idOf(b) === id);
-      const j = i + dir;
-      if (i === -1 || j < 0 || j >= list.length) return list;
+      if (i === -1) return stored;
+      let j = i + dir;
+      while (j >= 0 && j < list.length && !shown(list[j])) j += dir;
+      if (j < 0 || j >= list.length) return stored;
       const next = [...list];
       [next[i], next[j]] = [next[j], next[i]];
-      return next;
+      return withoutDefaultTail(next);
     });
   const add = (type) => {
-    onChange((list) => [...list, { type }]);
+    // After the last block, so a new block lands above events and news when they sit at
+    // the bottom (the default), and keeps that spot if they've been moved up.
+    onChange((list) => {
+      const at = list.reduce((k, b, i) => (b && !SECTION_ROWS[b.type] ? i + 1 : k), 0);
+      return [...list.slice(0, at), { type }, ...list.slice(at)];
+    });
     setAdding(false);
   };
 
+  const rows = withSectionRows(blocks).filter((b) => b && shown(b));
+
   return (
     <div className="cmp-blocks">
-      {blocks.length === 0 && !banner && <p className="cmp-empty">No extra blocks. Add one for a callout, story, photo, or button.</p>}
-      {blocks.map((b, i) => {
+      {!blocks.some((b) => b && !SECTION_ROWS[b.type]) && !banner && <p className="cmp-empty">No extra blocks. Add one for a callout, story, photo, or button.</p>}
+      {rows.map((b, i) => {
         const id = idOf(b);
+        if (SECTION_ROWS[b.type]) {
+          return (
+            <div className="cmp-block cmp-block-section" key={id}>
+              <div className="cmp-block-head">
+                <span className="cmp-block-type">{SECTION_ROWS[b.type].label}</span>
+                <div className="cmp-block-tools">
+                  <button type="button" onClick={() => move(id, -1)} disabled={i === 0} aria-label={`Move ${SECTION_ROWS[b.type].label} up`}>↑</button>
+                  <button type="button" onClick={() => move(id, 1)} disabled={i === rows.length - 1} aria-label={`Move ${SECTION_ROWS[b.type].label} down`}>↓</button>
+                </div>
+              </div>
+              <p className="cmp-hint">{SECTION_ROWS[b.type].note}</p>
+            </div>
+          );
+        }
         const typeLabel = (BLOCK_TYPES[b.type] || { label: b.type }).label;
         const name = `${typeLabel}${b.title ? ` “${b.title}”` : ` ${i + 1}`}`;
         return (
@@ -243,7 +298,7 @@ export function BlocksEditor({ blocks = [], onChange, onUpload, localUrls }) {
               <span className="cmp-block-type">{typeLabel}</span>
               <div className="cmp-block-tools">
                 <button type="button" onClick={() => move(id, -1)} disabled={i === 0} aria-label={`Move ${name} up`}>↑</button>
-                <button type="button" onClick={() => move(id, 1)} disabled={i === blocks.length - 1} aria-label={`Move ${name} down`}>↓</button>
+                <button type="button" onClick={() => move(id, 1)} disabled={i === rows.length - 1} aria-label={`Move ${name} down`}>↓</button>
                 <button type="button" onClick={() => remove(b, name)} className="danger" aria-label={`Remove ${name}`}>Remove</button>
               </div>
             </div>

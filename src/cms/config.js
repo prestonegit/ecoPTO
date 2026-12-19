@@ -53,17 +53,32 @@ export const config = {
         { label: "Include upcoming events", name: "includeEvents", widget: "boolean", default: true, hint: "Pulled from the Events section of the site automatically." },
         { label: "Line above the events", name: "eventsIntro", widget: "string", required: false, hint: 'For example, "Mark your calendars:"' },
 
-        { label: "Include latest news", name: "includeNews", widget: "boolean", default: true, hint: "Recent posts from the News section." },
+        { label: "Include latest news", name: "includeNews", widget: "boolean", default: true, hint: "The newest article from News (under Content)." },
         { label: "Line above the news", name: "newsIntro", widget: "string", required: false },
 
         {
-          label: "Extra blocks",
+          label: "Blocks",
           label_singular: "Block",
           name: "customBlocks",
+          hint: "Add “Upcoming events here” or “Latest news here” to place those sections between blocks. Without them, events and news come after the blocks.",
           widget: "list",
           required: false,
           summary: "{{fields.type}}: {{fields.title}}",
           types: [
+            {
+              label: "Upcoming events here",
+              name: "events",
+              widget: "object",
+              summary: "Upcoming events",
+              fields: [{ label: "Type", name: "type", widget: "hidden", default: "events" }],
+            },
+            {
+              label: "Latest news here",
+              name: "news",
+              widget: "object",
+              summary: "Latest news",
+              fields: [{ label: "Type", name: "type", widget: "hidden", default: "news" }],
+            },
             {
               label: "Callout",
               name: "callout",
@@ -374,6 +389,30 @@ export const config = {
         { label: "Image", name: "image", widget: "image", required: false },
         { label: "Display Order", name: "order", widget: "number", required: false }
       ]
+    },
+    {
+      name: "news",
+      label: "News",
+      label_singular: "News article",
+      description: "Coverage of ecoPTO elsewhere, such as Mercer Me. The newest one appears in the YEWsletter when News is switched on.",
+      summary: "{{title}} · {{source | default('')}} · {{pubDate | date('MMM D, YYYY')}}",
+      sortable_fields: [
+        { field: "pubDate", label: "Date", default_sort: "desc" },
+        { field: "title", label: "Title" },
+      ],
+      folder: "src/content/news",
+      create: true,
+      slug: "{{year}}-{{month}}-{{day}}-{{slug}}",
+      extension: "md",
+      format: "frontmatter",
+      frontmatter_format: "yaml",
+      fields: [
+        { label: "Headline", name: "title", widget: "string" },
+        { label: "Link to the article", name: "url", widget: "string", pattern: ["^https?://", "Paste the full link, starting with https://"] },
+        { label: "Published by", name: "source", widget: "string", default: "Mercer Me", required: false },
+        { label: "Date", name: "pubDate", widget: "datetime", format: "YYYY-MM-DD", time_format: false },
+        { label: "Short summary", name: "description", widget: "text", required: false, hint: "A sentence or two shown under the headline in the email." },
+      ],
     },
     {
       name: "projects",

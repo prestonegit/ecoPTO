@@ -169,6 +169,10 @@ h1 { font-family: var(--c-serif); font-size: 2rem; letter-spacing: -0.01em; }
 .cmp-blocks { display: grid; gap: 12px; margin-bottom: 16px; }
 .cmp-block { border: 1px solid var(--c-line); border-radius: 10px; padding: 14px; background: #fdfbf9; }
 .cmp-block .cmp-field:last-child { margin-bottom: 0; }
+/* Events and news: pulled from the site, so a quieter dashed card with nothing to fill in */
+.cmp-block-section { background: transparent; border-style: dashed; padding: 10px 14px; }
+.cmp-block-section .cmp-block-head { margin-bottom: 0; }
+.cmp-block-section .cmp-hint { margin-top: 2px; }
 .cmp-block-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .cmp-block-type { font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--c-primary-dark); }
 .cmp-block-tools { display: flex; gap: 4px; }

@@ -506,12 +506,18 @@ export default function IssueEditor({ backend, issue, existingSlugs, onSaved, on
             {data.includeEvents !== false && (
               <TextField label="Line above the events" optional placeholder="Mark your calendars:" value={data.eventsIntro} onChange={(v) => update({ eventsIntro: v })} />
             )}
-            <Toggle label="Include latest news" hint="Recent posts from the News section." checked={data.includeNews} onChange={(v) => update({ includeNews: v })} />
+            <Toggle label="Include latest news" hint="The newest article from News in the site editor." checked={data.includeNews} onChange={(v) => update({ includeNews: v })} />
             {data.includeNews !== false && (
               <TextField label="Line above the news" optional value={data.newsIntro} onChange={(v) => update({ newsIntro: v })} />
             )}
-            <div className="cmp-subhead">Extra blocks</div>
-            <BlocksEditor blocks={data.customBlocks || []} onChange={(fn) => updateList('customBlocks', fn)} onUpload={onUpload} localUrls={localUrls} />
+            <div className="cmp-subhead">Blocks, in email order</div>
+            <BlocksEditor
+              blocks={data.customBlocks || []}
+              sections={{ events: data.includeEvents !== false, news: data.includeNews !== false }}
+              onChange={(fn) => updateList('customBlocks', fn)}
+              onUpload={onUpload}
+              localUrls={localUrls}
+            />
           </section>
 
           <section className="cmp-card">
