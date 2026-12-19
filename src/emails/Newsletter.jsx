@@ -49,10 +49,17 @@ const Markdown = ({ source, style }) => (
 // Events and news render where their marker blocks sit; an issue without a marker (every
 // issue written before markers existed) gets the section after its blocks, as it always did.
 export const SECTION_TYPES = ['events', 'news'];
-export const withSections = (blocks = []) => [
-  ...blocks,
-  ...SECTION_TYPES.filter((t) => !blocks.some((b) => b && b.type === t)).map((type) => ({ type })),
-];
+// Only the first marker of each type counts, so a doubled marker can't print a section twice.
+export const withSections = (blocks = []) => {
+  const seen = new Set();
+  const kept = blocks.filter((b) => {
+    if (!b || !SECTION_TYPES.includes(b.type)) return true;
+    if (seen.has(b.type)) return false;
+    seen.add(b.type);
+    return true;
+  });
+  return [...kept, ...SECTION_TYPES.filter((t) => !seen.has(t)).map((type) => ({ type }))];
+};
 
 const absolute = (src, siteUrl) => (/^(https?:|blob:|data:)/.test(src || '') ? src : `${siteUrl}${src}`);
 

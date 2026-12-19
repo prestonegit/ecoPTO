@@ -410,7 +410,7 @@ export const config = {
         { label: "Headline", name: "title", widget: "string" },
         { label: "Link to the article", name: "url", widget: "string", pattern: ["^https?://", "Paste the full link, starting with https://"] },
         { label: "Published by", name: "source", widget: "string", default: "Mercer Me", required: false },
-        { label: "Date", name: "pubDate", widget: "datetime", date_format: "MMM D, YYYY", time_format: false, picker_utc: false },
+        { label: "Date", name: "pubDate", widget: "datetime", format: "YYYY-MM-DD", time_format: false },
         { label: "Short summary", name: "description", widget: "text", required: false, hint: "A sentence or two shown under the headline in the email." },
       ],
     },

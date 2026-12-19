@@ -164,6 +164,21 @@ const SECTION_ROWS = {
 };
 // Stable stand-ins for a section that has no marker yet, so its row keeps one identity.
 const DEFAULT_ROWS = { events: { type: 'events' }, news: { type: 'news' } };
+// Markers sitting at the very end in the default order (events, then news) say nothing the
+// renderer wouldn't assume, so drop them: moving something and moving it back leaves the
+// issue exactly as it was, and doesn't void its test send.
+const withoutDefaultTail = (list) => {
+  const order = Object.keys(SECTION_ROWS);
+  let end = list.length;
+  let k = order.length;
+  while (end > 0 && list[end - 1] && SECTION_ROWS[list[end - 1].type]) {
+    const at = order.indexOf(list[end - 1].type);
+    if (at >= k) break; // out of default order: news above events is a real choice
+    k = at;
+    end -= 1;
+  }
+  return end === list.length ? list : list.slice(0, end);
+};
 const withSectionRows = (list) => [
   ...list,
   ...Object.keys(SECTION_ROWS).filter((t) => !list.some((b) => b && b.type === t)).map((t) => DEFAULT_ROWS[t]),
@@ -230,7 +245,7 @@ export function BlocksEditor({ blocks = [], onChange, onUpload, localUrls, secti
   const updateById = (id, patch) =>
     onChange((list) => list.map((b) => (idOf(b) === id ? replaced(b, { ...b, ...patch }) : b)));
   const { remove, banner } = useUndoableRemove(onChange, idOf);
-  const shown = (b) => !SECTION_ROWS[b.type] || sections[b.type];
+  const shown = (b) => !!b && (!SECTION_ROWS[b.type] || sections[b.type]);
   // Swap with the nearest row the editor can see, so a hidden section never eats a click.
   const move = (id, dir) =>
     onChange((stored) => {
@@ -242,7 +257,7 @@ export function BlocksEditor({ blocks = [], onChange, onUpload, localUrls, secti
       if (j < 0 || j >= list.length) return stored;
       const next = [...list];
       [next[i], next[j]] = [next[j], next[i]];
-      return next;
+      return withoutDefaultTail(next);
     });
   const add = (type) => {
     // After the last block, so a new block lands above events and news when they sit at
